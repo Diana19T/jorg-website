@@ -5,12 +5,13 @@ import { PageHero } from "@/components/primitives/PageHero";
 import { FilterBar } from "@/components/primitives/FilterBar";
 import { ProductGrid } from "@/components/primitives/ProductGrid";
 import type { Product } from "@/components/primitives/ProductCard";
+import { ROUTES } from "@/components/routes";
 import styles from "./page.module.css";
 
 // Products transcribed in on-page order (left-to-right, top-to-bottom) from Category.png.
 // Image-to-product pairing verified pixel-for-pixel against the Category page design export.
 const products: Product[] = [
-  { name: "Noir Signet Ring", price: "$2,450", imageSrc: "/images/category/wedding-rings/grid-8.png", href: "/product/ring-jardin-de-los-placeres-maxi" },
+  { name: "Noir Signet Ring", price: "$2,450", imageSrc: "/images/category/wedding-rings/grid-8.png" },
   { name: "Luna Diamond Band", price: "$3,180", imageSrc: "/images/category/wedding-rings/grid-3.png" },
   { name: "Obsidian Ring", price: "$4,900", imageSrc: "/images/category/wedding-rings/grid-5.png" },
   { name: "Pure Trace Ring", price: "$2,780", imageSrc: "/images/category/wedding-rings/grid-1.png" },
@@ -35,8 +36,8 @@ export default function WeddingRingsPage() {
 
       <Breadcrumb
         items={[
-          { label: "Home", href: "/" },
-          { label: "Rings" }, // no dedicated Rings index page in Figma — left non-functional
+          { label: "Home", href: ROUTES.home },
+          { label: "Rings", href: ROUTES.category },
           { label: "Wedding Rings" },
         ]}
       />

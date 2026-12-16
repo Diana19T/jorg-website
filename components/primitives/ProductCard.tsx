@@ -1,3 +1,4 @@
+import { ROUTES } from "@/components/routes";
 import styles from "./ProductCard.module.css";
 
 export type Product = {
@@ -21,7 +22,7 @@ export function ProductCard({
   name,
   price,
   imageSrc,
-  href = "#",
+  href = ROUTES.product,
   imageHeight = 533,
   infoHeight = 95,
   priceFontSize = 13,

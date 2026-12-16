@@ -1,3 +1,4 @@
+import { ROUTES } from "@/components/routes";
 import styles from "./CollectionSection.module.css";
 
 type CollectionSectionProps = {
@@ -7,6 +8,7 @@ type CollectionSectionProps = {
   bodyColor: string;
   bodyWidth: number;
   buttonLabel?: string;
+  buttonHref?: string;
 };
 
 export function CollectionSection({
@@ -16,6 +18,7 @@ export function CollectionSection({
   bodyColor,
   bodyWidth,
   buttonLabel,
+  buttonHref = ROUTES.product,
 }: CollectionSectionProps) {
   return (
     <div className={styles.section} data-has-button={Boolean(buttonLabel)}>
@@ -26,9 +29,9 @@ export function CollectionSection({
         {body}
       </p>
       {buttonLabel && (
-        <button type="button" className={styles.button} style={{ color: headingColor }}>
+        <a href={buttonHref} className={styles.button} style={{ color: headingColor }}>
           {buttonLabel}
-        </button>
+        </a>
       )}
     </div>
   );

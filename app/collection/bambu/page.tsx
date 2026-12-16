@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { CollectionSection } from "@/components/primitives/CollectionSection";
+import { ROUTES } from "@/components/routes";
 import styles from "./page.module.css";
 
 const IMG = "/images/collection/bambu";
@@ -26,9 +27,9 @@ export default function BambuCollectionPage() {
           Crafted in 18K gold and finished by hand, they balance refined simplicity with
           exceptional craftsmanship, making them timeless companions for every occasion.
         </p>
-        <button type="button" className={styles.exploreButton}>
+        <a href={ROUTES.category} className={styles.exploreButton}>
           Explore Collections
-        </button>
+        </a>
       </div>
 
       {/* ---------- Two-up hero pair (1:1972 / 1:1973) ---------- */}

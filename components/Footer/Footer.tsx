@@ -1,9 +1,11 @@
 "use client";
 
 import { ArrowRightIcon } from "@/components/icons/Icon";
+import { ROUTES } from "@/components/routes";
 import styles from "./Footer.module.css";
 
 const aboutLinks = ["Philosophy", "Collections", "Craftsmanship", "Journal"]; // 60:3257
+const footerHrefs: Record<string, string> = { Collections: ROUTES.collection };
 const servicesLinks = ["Appointments", "Packaging", "Delivery & Returns", "FAQ"]; // 60:3272
 const contactLines = ["+34 836 950 35 45", "sales@jorg.com"]; // 60:3287
 const followLinks = ["Instagram", "Pinterest", "YouTube"]; // 60:3295
@@ -55,7 +57,7 @@ export function Footer() {
           <ul className={styles.columnList}>
             {aboutLinks.map((label) => (
               <li key={label}>
-                <a href="#">{label}</a>
+                <a href={footerHrefs[label] ?? "#"}>{label}</a>
               </li>
             ))}
           </ul>

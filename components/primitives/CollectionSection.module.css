@@ -30,6 +30,7 @@
 }
 
 .button {
+  display: inline-block;
   border: none;
   padding: 0;
   font-family: var(--font-arial);

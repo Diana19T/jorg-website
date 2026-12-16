@@ -1,5 +1,6 @@
 "use client";
 
+import { ROUTES } from "@/components/routes";
 import styles from "./CartDrawer.module.css";
 
 type CartItem = {
@@ -38,8 +39,12 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           {items.map((item, i) => (
             <li key={item.name} className={styles.item}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.imageSrc} alt={item.name} width={134} height={167} className={styles.image} />
-              <p className={styles.name}>{item.name}</p>
+              <a href={ROUTES.product}>
+                <img src={item.imageSrc} alt={item.name} width={134} height={167} className={styles.image} />
+              </a>
+              <a href={ROUTES.product} className={styles.name}>
+                {item.name}
+              </a>
               <p className={styles.price}>{item.price}</p>
               <p className={styles.sku}>{item.sku}</p>
               <div className={styles.quantity}>

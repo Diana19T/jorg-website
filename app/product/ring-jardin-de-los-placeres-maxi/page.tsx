@@ -6,6 +6,8 @@ import { Accordion } from "@/components/primitives/Accordion";
 import { ProductGrid } from "@/components/primitives/ProductGrid";
 import type { Product } from "@/components/primitives/ProductCard";
 import { ChevronLeftIcon, ChevronRightIcon, ChevronRightSmallIcon, CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
+import { ROUTES } from "@/components/routes";
+import { AddToBagButton } from "./AddToBagButton";
 import styles from "./page.module.css";
 
 const GALLERY_BASE = "/images/product/ring-jardin-de-los-placeres-maxi";
@@ -38,8 +40,8 @@ export default function ProductDetailPage() {
 
       <Breadcrumb
         items={[
-          { label: "Jewelry" }, // no dedicated Jewelry index page in Figma — left non-functional
-          { label: "Rings" }, // no dedicated Rings index page in Figma — left non-functional
+          { label: "Jewelry", href: ROUTES.newArrivals },
+          { label: "Rings", href: ROUTES.category },
           { label: "Ring Jardin de los Placeres Maxi" },
         ]}
       />
@@ -81,9 +83,7 @@ export default function ProductDetailPage() {
 
             <div className={styles.buyBlock}>
               <div className={styles.buttonStack}>
-                <button type="button" className={styles.addToBag}>
-                  Add to Bag
-                </button>
+                <AddToBagButton className={styles.addToBag} />
                 <button type="button" className={styles.buyNow}>
                   Buy Now
                 </button>
@@ -108,7 +108,7 @@ export default function ProductDetailPage() {
 
       <section className={styles.related}>
         <p className={styles.relatedTitle}>Curated For You</p>
-        <a href="#" className={styles.relatedSeeAll}>
+        <a href={ROUTES.category} className={styles.relatedSeeAll}>
           see all
         </a>
 

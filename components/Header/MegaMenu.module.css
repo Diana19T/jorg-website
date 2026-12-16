@@ -8,17 +8,22 @@
 
 .panel {
   width: 100%;
+  height: 555px;
   background: var(--color-white);
   overflow: hidden;
+}
+
+.panel[data-panel="gift"] {
+  height: 430px;
 }
 
 /* ---------- Categories (25:1125) — height 553px ---------- */
 .categoriesRow {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
-  padding: 42px 0;
+  padding: 42px 0 0;
 }
 
 .categoriesItem {
@@ -41,7 +46,7 @@
   display: flex;
   gap: 40px;
   align-items: flex-start;
-  padding: 42px 0 42px 121px;
+  padding: 42px 0 0 121px;
 }
 
 .collectionsLeft {
@@ -52,7 +57,7 @@
 
 .collectionsHeroImage {
   width: 394px;
-  height: 496px;
+  height: 491px;
   flex-shrink: 0;
   object-fit: cover;
   display: block;
@@ -62,6 +67,7 @@
   display: flex;
   gap: 14px;
   align-items: flex-start;
+  margin-top: 2.5px;
 }
 
 .collectionsGrid {
@@ -88,7 +94,7 @@
 .giftItem {
   display: flex;
   flex-direction: column;
-  gap: 27px;
+  gap: 17px;
   width: 408px;
 }
 
@@ -117,7 +123,7 @@
    column and dragged Frame 152 / Frame 153 left of their real position. */
 .hjRow {
   position: relative;
-  height: 526px; /* 30px top offset + 496px image height */
+  height: 555px;
 }
 
 .hjImage {
@@ -144,6 +150,9 @@
 .hjTextColumn {
   position: absolute;
   left: 603px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 31px;
+}
+
+.hjTextColumn > div {
+  gap: 25px;
 }

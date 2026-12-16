@@ -4,6 +4,7 @@ import { PageHero } from "@/components/primitives/PageHero";
 import { FilterBar } from "@/components/primitives/FilterBar";
 import { ProductGrid } from "@/components/primitives/ProductGrid";
 import type { Product } from "@/components/primitives/ProductCard";
+import { ROUTES } from "@/components/routes";
 import styles from "./page.module.css";
 
 const IMG = "/images/new-arrivals";
@@ -68,7 +69,7 @@ export default function NewArrivalsPage() {
             everyday life. Designed to accompany every moment, our pieces combine contemporary
             aesthetics with timeless craftsmanship.
           </p>
-          <a href="#" className={styles.bannerLink}>
+          <a href={ROUTES.collection} className={styles.bannerLink}>
             Explore the Collection
           </a>
         </div>
