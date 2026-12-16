@@ -7,19 +7,36 @@ export type Product = {
   href?: string;
 };
 
-type ProductCardProps = Product & {
-  infoHeight?: number; // Wedding Rings: 93px; New Arrivals: 96px (both from Figma)
-  priceFontSize?: number; // Wedding Rings: 13px; New Arrivals: 12px (both from Figma)
+export type ProductCardLayout = {
+  imageHeight?: number; // Category: 533px; New Arrivals: 532/533px depending on row
+  infoHeight?: number; // Wedding Rings: 95px; New Arrivals: 96px / 93px
+  priceFontSize?: number; // Wedding Rings: 13px; New Arrivals: 12px
+  nameTop?: number;
+  priceTop?: number;
 };
 
-export function ProductCard({ name, price, imageSrc, href = "#", infoHeight = 93, priceFontSize = 13 }: ProductCardProps) {
+type ProductCardProps = Product & ProductCardLayout;
+
+export function ProductCard({
+  name,
+  price,
+  imageSrc,
+  href = "#",
+  imageHeight = 533,
+  infoHeight = 95,
+  priceFontSize = 13,
+  nameTop = 15,
+  priceTop = 38,
+}: ProductCardProps) {
   return (
-    <a href={href} className={styles.card}>
+    <a href={href} className={styles.card} style={{ height: imageHeight + infoHeight }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={imageSrc} alt={name} width={427} height={533} className={styles.image} />
+      <img src={imageSrc} alt={name} width={427} height={imageHeight} className={styles.image} style={{ height: imageHeight }} />
       <div className={styles.info} style={{ height: infoHeight }}>
-        <p className={styles.name}>{name}</p>
-        <p className={styles.price} style={{ fontSize: priceFontSize }}>
+        <p className={styles.name} style={{ top: nameTop }}>
+          {name}
+        </p>
+        <p className={styles.price} style={{ fontSize: priceFontSize, top: priceTop }}>
           {price}
         </p>
       </div>

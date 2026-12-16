@@ -7,10 +7,10 @@ type FilterBarProps = {
   chips?: string[]; // New Arrivals has no chip row at all — Wedding Rings does
   defaultActive?: string;
   productCount: number;
-  buttonLetterSpacing?: number; // Wedding Rings: 7px (hand-verified); New Arrivals: 0.84px (Figma data)
+  buttonLetterSpacing?: number;
 };
 
-export function FilterBar({ chips = [], defaultActive, productCount, buttonLetterSpacing = 7 }: FilterBarProps) {
+export function FilterBar({ chips = [], defaultActive, productCount, buttonLetterSpacing = 0.84 }: FilterBarProps) {
   const [active, setActive] = useState(defaultActive ?? chips[0]);
 
   return (

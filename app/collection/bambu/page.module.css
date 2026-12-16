@@ -15,9 +15,9 @@
   margin: 0 0 180px;
   font-family: var(--font-arial);
   font-weight: 700;
-  font-size: 78px;
+  font-size: 80px;
   line-height: 56px;
-  letter-spacing: 2.4px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--color-black);
 }
@@ -39,7 +39,7 @@
 .intro {
   width: 590px;
   margin: 0 auto;
-  padding-top: 60px;
+  padding-top: 222px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -60,7 +60,7 @@
 .exploreButton {
   margin-top: 34px;
   width: 216px;
-  height: 45px;
+  height: 46px;
   border: 1px solid #201e1e;
   background: transparent;
   font-family: var(--font-arial);
@@ -81,18 +81,17 @@
 /* ---------- Two-up hero pair ---------- */
 .heroPairRow {
   display: flex;
-  margin-top: 40px;
+  gap: 8px;
+  margin-top: 89px;
+  overflow: hidden;
 }
 
 .heroPairImage {
-  width: 50%;
+  flex: 0 0 852px;
+  width: 852px;
   height: 1065px;
   object-fit: cover;
   display: block;
-}
-
-.heroPairImageFlipped {
-  transform: scaleX(-1);
 }
 
 /* ---------- Full-bleed images ---------- */
@@ -102,14 +101,24 @@
   display: block;
 }
 
+.fullBleedOffset {
+  margin-left: 2px;
+  width: calc(100% - 2px);
+  object-fit: cover;
+  object-position: left;
+}
+
 /* ---------- 4-up gallery ---------- */
 .gallery {
   display: flex;
   gap: 5px;
+  padding-left: 283px;
+  overflow: hidden;
 }
 
 .galleryImage {
-  width: 25%;
+  flex: 0 0 689px;
+  width: 689px;
   height: 861px;
   object-fit: cover;
   display: block;
@@ -121,7 +130,7 @@
   justify-content: center;
   align-items: center;
   gap: 11px;
-  padding: 40px 0;
+  padding: 41px 0 0 16px;
   font-family: var(--font-arial);
   font-size: 14px;
   line-height: 18px;
@@ -138,6 +147,7 @@
   position: relative;
   width: 100%;
   height: 855px;
+  margin-bottom: 128px;
   overflow: hidden;
 }
 

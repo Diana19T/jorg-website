@@ -5,7 +5,7 @@ import { ImageGallery } from "@/components/primitives/ImageGallery";
 import { Accordion } from "@/components/primitives/Accordion";
 import { ProductGrid } from "@/components/primitives/ProductGrid";
 import type { Product } from "@/components/primitives/ProductCard";
-import { ChevronLeftIcon, ChevronRightIcon, MapMarkerIcon, ArrowsHIcon } from "@/components/icons/Icon";
+import { ChevronLeftIcon, ChevronRightIcon, ChevronRightSmallIcon, CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
 import styles from "./page.module.css";
 
 const GALLERY_BASE = "/images/product/ring-jardin-de-los-placeres-maxi";
@@ -33,7 +33,8 @@ const relatedProducts: Product[] = [
 export default function ProductDetailPage() {
   return (
     <main className={styles.page}>
-      <Header />
+      <Header bottomRule />
+      <div className={styles.headerSpacer} aria-hidden="true" />
 
       <Breadcrumb
         items={[
@@ -75,7 +76,7 @@ export default function ProductDetailPage() {
 
             <div className={styles.sizeRow}>
               <span>Find your size</span>
-              <ArrowsHIcon size={18} />
+              <ChevronRightSmallIcon className={styles.sizeIcon} />
             </div>
 
             <div className={styles.buyBlock}>
@@ -89,15 +90,12 @@ export default function ProductDetailPage() {
               </div>
 
               <div className={styles.linksRow}>
-                {/* FLAGGED — MISSING ICON: Figma's "Book an appointment" icon (imgSvg) is a
-                    unique asset, not part of the reusable icon sprite, and no calendar/
-                    appointment glyph exists anywhere in the icons frame either. Left as a
-                    text-only link rather than inventing an icon. */}
                 <a href="#" className={styles.linkWithIcon}>
+                  <CalendarIcon />
                   Book an appointment
                 </a>
                 <a href="#" className={styles.linkWithIcon}>
-                  <MapMarkerIcon size={14} />
+                  <MapMarkerIcon />
                   Find a store
                 </a>
               </div>
@@ -115,7 +113,7 @@ export default function ProductDetailPage() {
         </a>
 
         <div className={styles.relatedGridWrap}>
-          <ProductGrid products={relatedProducts} />
+          <ProductGrid products={relatedProducts} infoHeight={93} priceTop={39} />
           <button type="button" className={styles.carouselButton} data-side="prev" aria-label="Previous">
             <ChevronLeftIcon size={12} />
           </button>

@@ -50,22 +50,33 @@ export function ChevronDownIcon({ size = 10, ...props }: IconProps) {
     </svg>
   );
 }
-export function ChevronLeftIcon({ size = 24, alt = "Previous", ...props }: RasterIconProps) {
+/* Vector glyphs below are cut 1:1 from the Product Detail Page design export. */
+export function ChevronLeftIcon({ size = 12, alt = "Previous", ...props }: RasterIconProps) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icons/chevron-left.png" width={size} height={size} alt={alt} {...props} />;
+  return <img src="/icons/chevron-left.svg" width={size} height={size} alt={alt} {...props} />;
 }
 
-export function ChevronRightIcon({ size = 24, alt = "Next", ...props }: RasterIconProps) {
+export function ChevronRightIcon({ size = 12, alt = "Next", ...props }: RasterIconProps) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icons/chevron-right.png" width={size} height={size} alt={alt} {...props} />;
+  return <img src="/icons/chevron-right.svg" width={size} height={size} alt={alt} {...props} />;
 }
 
-export function MapMarkerIcon({ size = 24, alt = "", ...props }: RasterIconProps) {
+export function ChevronRightSmallIcon({ size = 12, alt = "", ...props }: RasterIconProps) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icons/map-marker.png" width={size} height={size} alt={alt} {...props} />;
+  return <img src="/icons/chevron-right-small.svg" width={size} height={size} alt={alt} {...props} />;
 }
 
-export function ArrowsHIcon({ size = 24, alt = "", ...props }: RasterIconProps) {
+export function PlusIcon({ size = 12, alt = "", ...props }: RasterIconProps) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icons/arrows-h.png" width={size} height={size} alt={alt} {...props} />;
+  return <img src="/icons/plus.svg" width={size} height={size} alt={alt} {...props} />;
+}
+
+export function CalendarIcon({ size: _size, alt = "", ...props }: RasterIconProps) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/icons/calendar.svg" width={16} height={16} alt={alt} {...props} />;
+}
+
+export function MapMarkerIcon({ size: _size, alt = "", ...props }: RasterIconProps) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/icons/map-marker.svg" width={14} height={16} alt={alt} {...props} />;
 }

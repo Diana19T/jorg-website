@@ -3,6 +3,10 @@
   margin: 0 auto;
 }
 
+.headerSpacer {
+  height: 1px;
+}
+
 .mainRow {
   display: flex;
   align-items: flex-start;
@@ -11,18 +15,18 @@
 
 .infoPanel {
   position: sticky;
-  top: 144px; /* matches Figma's absolute top:144 for the info panel (header 67 + breadcrumb 77) */
+  top: 145px;
   width: 571px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 27px;
   padding-bottom: 40px;
 }
 
 .titleBlock {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 }
 
 .title {
@@ -30,7 +34,7 @@
   font-family: var(--font-arial);
   font-weight: 700;
   font-size: 20px;
-  line-height: 24px;
+  line-height: 20px;
   letter-spacing: 0.2px;
   text-transform: uppercase;
   color: #1d1d1d;
@@ -39,7 +43,6 @@
 .priceRow {
   display: flex;
   align-items: center;
-  height: 32px;
 }
 
 .price {
@@ -55,7 +58,6 @@
 .detailsBlock {
   display: flex;
   flex-direction: column;
-  gap: 26px;
   width: 571px;
 }
 
@@ -82,15 +84,18 @@
 }
 
 .swatch {
+  position: relative;
   width: 68px;
   height: 68px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid transparent;
 }
 
-.swatch[data-active="true"] {
-  border-color: var(--color-black);
+.swatch[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-black);
 }
 
 .swatch img {
@@ -105,9 +110,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 52px;
-  border-top: 1px solid #e6e6e6;
-  border-bottom: 1px solid #e6e6e6;
+  height: 16px;
+  margin-top: 44px;
   font-family: var(--font-arial);
   font-weight: 400;
   font-size: 14px;
@@ -116,10 +120,16 @@
   color: #1d1d1d;
 }
 
+.sizeIcon {
+  margin-right: 3px;
+}
+
 .buyBlock {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 25px;
+  margin-top: 35px;
+  margin-bottom: 34px;
 }
 
 .buttonStack {
@@ -167,14 +177,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 20px;
+  height: 16px;
 }
 
 .linkWithIcon {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 3px;
+  gap: 13px;
   border-bottom: 1px solid transparent;
   font-family: var(--font-arial);
   font-weight: 400;
@@ -193,7 +202,7 @@
 .related {
   position: relative;
   padding-top: 96px;
-  padding-bottom: 154px;
+  padding-bottom: 183px;
   text-align: center;
 }
 
@@ -228,13 +237,14 @@
 
 .relatedGridWrap {
   position: relative;
-  margin-top: 63px;
+  margin-top: 38px;
+  margin-left: -1px;
   text-align: left;
 }
 
 .carouselButton {
   position: absolute;
-  top: 245px; /* vertically centered on the product row */
+  top: 234px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -245,9 +255,9 @@
 }
 
 .carouselButton[data-side="prev"] {
-  left: 32px;
+  left: 32px; /* 31px in the design, grid wrap is shifted -1px */
 }
 
 .carouselButton[data-side="next"] {
-  right: 32px;
+  right: 33px;
 }

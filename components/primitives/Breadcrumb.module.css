@@ -3,9 +3,12 @@
 }
 
 .list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-family: var(--font-inter);
   font-weight: 400;
   font-size: 12px;
@@ -15,7 +18,7 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .item a {
@@ -31,5 +34,16 @@
 }
 
 .separator {
+  font-size: 14px;
+  line-height: 18px;
   color: #878181;
+}
+
+.muted {
+  color: #878181;
+}
+
+/* Figma: the slash right before the current page is dark, the others are grey */
+.separator[data-before-current="true"] {
+  color: var(--color-black);
 }
