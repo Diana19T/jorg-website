@@ -58,6 +58,9 @@
 }
 
 .exploreButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-top: 34px;
   width: 216px;
   height: 46px;

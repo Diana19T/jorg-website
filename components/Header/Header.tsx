@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SearchIcon, BagIcon, UserIcon } from "@/components/icons/Icon";
 import { MegaMenu, type MegaMenuKey } from "./MegaMenu";
 import { CartDrawer } from "@/components/CartDrawer/CartDrawer";
+import { ROUTES } from "@/components/routes";
 import styles from "./Header.module.css";
 
 type NavItem = {
@@ -18,12 +19,12 @@ type NavItem = {
 
 // Order + labels transcribed verbatim from Header Link nodes I25:1538;732:2523...2541
 const navItems: NavItem[] = [
-  { label: "NEW", href: "/new-arrivals" },
-  { label: "Gift", menuKey: "gift" },
-  { label: "Collections", menuKey: "collections" },
-  { label: "Categories", menuKey: "categories" },
-  { label: "Classic Line" },
-  { label: "High Jewelry", menuKey: "highJewelry" },
+  { label: "NEW", href: ROUTES.newArrivals },
+  { label: "Gift", href: ROUTES.newArrivals, menuKey: "gift" },
+  { label: "Collections", href: ROUTES.collection, menuKey: "collections" },
+  { label: "Categories", href: ROUTES.category, menuKey: "categories" },
+  { label: "Classic Line", href: ROUTES.collection },
+  { label: "High Jewelry", href: ROUTES.product, menuKey: "highJewelry" },
   { label: "About Us" },
 ];
 
@@ -31,10 +32,17 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
 
+  // "Add to Bag" on the product page opens the bag drawer via this event.
+  useEffect(() => {
+    const open = () => setCartOpen(true);
+    window.addEventListener("jorg:open-cart", open);
+    return () => window.removeEventListener("jorg:open-cart", open);
+  }, []);
+
   return (
     <header className={styles.header} onMouseLeave={() => setActiveMenu(null)}>
       <div className={styles.bar} data-rule={bottomRule}>
-        <a href="#" className={styles.logo} aria-label="JORG home">
+        <a href={ROUTES.home} className={styles.logo} aria-label="JORG home">
           JORG
         </a>
 
