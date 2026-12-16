@@ -1,7 +1,6 @@
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { CollectionSection } from "@/components/primitives/CollectionSection";
-import { ImagePlaceholder } from "@/components/primitives/ImagePlaceholder";
 import styles from "./page.module.css";
 
 const IMG = "/images/collection/bambu";
@@ -35,13 +34,9 @@ export default function BambuCollectionPage() {
       {/* ---------- Two-up hero pair (1:1972 / 1:1973) ---------- */}
       <div className={styles.heroPairRow}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${IMG}/hero-pair-1.png`} alt="Bambú collection detail" className={styles.heroPairImage} />
+        <img src={`${IMG}/hero-pair-2.png`} alt="Bambú collection detail" className={styles.heroPairImage} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`${IMG}/hero-pair-2.png`}
-          alt="Bambú collection detail"
-          className={`${styles.heroPairImage} ${styles.heroPairImageFlipped}`}
-        />
+        <img src={`${IMG}/hero-pair-1.png`} alt="Bambú collection detail" className={styles.heroPairImage} />
       </div>
 
       <CollectionSection
@@ -54,7 +49,12 @@ export default function BambuCollectionPage() {
       />
 
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${IMG}/full-bleed-1.png`} alt="Bambú collection" className={styles.fullBleed} style={{ height: 859 }} />
+      <img
+        src={`${IMG}/full-bleed-1.png`}
+        alt="Bambú collection"
+        className={`${styles.fullBleed} ${styles.fullBleedOffset}`}
+        style={{ height: 859 }}
+      />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`${IMG}/full-bleed-2.png`} alt="Bambú collection" className={styles.fullBleed} style={{ height: 855 }} />
 
@@ -66,7 +66,7 @@ export default function BambuCollectionPage() {
         bodyWidth={548}
       />
 
-      {/* ---------- 4-up portrait gallery (1:1906) ---------- */}
+      {/* ---------- Portrait carousel: 689x861 slides starting at x=283, 5px apart ---------- */}
       <div className={styles.gallery}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${IMG}/gallery-1.png`} alt="Bambú collection, worn" className={styles.galleryImage} />
@@ -74,7 +74,6 @@ export default function BambuCollectionPage() {
         <img src={`${IMG}/gallery-2.png`} alt="Bambú collection, worn" className={styles.galleryImage} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${IMG}/gallery-3.png`} alt="Bambú collection, worn" className={styles.galleryImage} />
-        <ImagePlaceholder className={styles.galleryImage} label="Bambú collection, worn (asset missing)" />
       </div>
 
       {/* ---------- Pagination (1:1942) ---------- */}

@@ -18,7 +18,7 @@ export function CollectionSection({
   buttonLabel,
 }: CollectionSectionProps) {
   return (
-    <div className={styles.section}>
+    <div className={styles.section} data-has-button={Boolean(buttonLabel)}>
       <h2 className={styles.heading} style={{ color: headingColor }}>
         {heading}
       </h2>
