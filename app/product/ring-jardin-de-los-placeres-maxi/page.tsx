@@ -33,8 +33,8 @@ const relatedProducts: Product[] = [
 export default function ProductDetailPage() {
   return (
     <main className={styles.page}>
-      <Header />
-      <div className={styles.headerRule} aria-hidden="true" />
+      <Header bottomRule />
+      <div className={styles.headerSpacer} aria-hidden="true" />
 
       <Breadcrumb
         items={[

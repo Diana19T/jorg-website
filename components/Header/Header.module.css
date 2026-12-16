@@ -11,6 +11,17 @@
   width: 100%;
 }
 
+/* PDP design: 1px rule on the header's last pixel row */
+.bar[data-rule="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #e3e3e3;
+}
+
 .logo {
   position: absolute;
   left: var(--page-margin);

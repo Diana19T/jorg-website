@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SearchIcon, BagIcon, UserIcon } from "@/components/icons/Icon";
 import { MegaMenu, type MegaMenuKey } from "./MegaMenu";
+import { CartDrawer } from "@/components/CartDrawer/CartDrawer";
 import styles from "./Header.module.css";
 
 type NavItem = {
@@ -26,12 +27,13 @@ const navItems: NavItem[] = [
   { label: "About Us" },
 ];
 
-export function Header() {
+export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
 
   return (
     <header className={styles.header} onMouseLeave={() => setActiveMenu(null)}>
-      <div className={styles.bar}>
+      <div className={styles.bar} data-rule={bottomRule}>
         <a href="#" className={styles.logo} aria-label="JORG home">
           JORG
         </a>
@@ -57,7 +59,7 @@ export function Header() {
           <button type="button" aria-label="Search">
             <SearchIcon alt="" />
           </button>
-          <button type="button" aria-label="Bag">
+          <button type="button" aria-label="Bag" onClick={() => setCartOpen(true)}>
             <BagIcon alt="" />
           </button>
           <button type="button" aria-label="Account">
@@ -67,6 +69,7 @@ export function Header() {
       </div>
 
       <MegaMenu activeKey={activeMenu} />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </header>
   );
 }

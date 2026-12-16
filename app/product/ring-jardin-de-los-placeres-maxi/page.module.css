@@ -3,12 +3,8 @@
   margin: 0 auto;
 }
 
-.headerRule {
-  position: relative;
-  z-index: 51;
+.headerSpacer {
   height: 1px;
-  margin: -1px 0 1px;
-  background: #e3e3e3;
 }
 
 .mainRow {
