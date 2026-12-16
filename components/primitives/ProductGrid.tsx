@@ -1,17 +1,15 @@
-import { ProductCard, type Product } from "./ProductCard";
+import { ProductCard, type Product, type ProductCardLayout } from "./ProductCard";
 import styles from "./ProductGrid.module.css";
 
-type ProductGridProps = {
+type ProductGridProps = ProductCardLayout & {
   products: Product[];
-  infoHeight?: number;
-  priceFontSize?: number;
 };
 
-export function ProductGrid({ products, infoHeight, priceFontSize }: ProductGridProps) {
+export function ProductGrid({ products, ...layout }: ProductGridProps) {
   return (
     <div className={styles.grid}>
       {products.map((product) => (
-        <ProductCard key={product.name} {...product} infoHeight={infoHeight} priceFontSize={priceFontSize} />
+        <ProductCard key={product.name} {...product} {...layout} />
       ))}
     </div>
   );

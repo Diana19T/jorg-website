@@ -13,10 +13,16 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
           <li key={item.label} className={styles.item}>
             {item.href ? (
               <a href={item.href}>{item.label}</a>
-            ) : (
+            ) : i === items.length - 1 ? (
               <span aria-current="page">{item.label}</span>
+            ) : (
+              <span className={styles.muted}>{item.label}</span>
             )}
-            {i < items.length - 1 && <span className={styles.separator}>/</span>}
+            {i < items.length - 1 && (
+              <span className={styles.separator} data-before-current={i === items.length - 2}>
+                /
+              </span>
+            )}
           </li>
         ))}
       </ol>

@@ -8,27 +8,24 @@ import type { Product } from "@/components/primitives/ProductCard";
 import styles from "./page.module.css";
 
 // Products transcribed in on-page order (left-to-right, top-to-bottom) from Category.png.
-// Image assignment note: 16 grid images were supplied without per-product labeling —
-// assigned here in sorted-filename order. Panel membership + dimensions (427x533) are
-// certain; the specific image-to-product pairing is unverified against Figma (same
-// caveat as the mega-menu images) since live Figma access was unavailable this session.
+// Image-to-product pairing verified pixel-for-pixel against the Category page design export.
 const products: Product[] = [
-  { name: "Noir Signet Ring", price: "$2,450", imageSrc: "/images/category/wedding-rings/grid-1.png", href: "/product/ring-jardin-de-los-placeres-maxi" },
-  { name: "Luna Diamond Band", price: "$3,180", imageSrc: "/images/category/wedding-rings/grid-2.png" },
-  { name: "Obsidian Ring", price: "$4,900", imageSrc: "/images/category/wedding-rings/grid-3.png" },
-  { name: "Pure Trace Ring", price: "$2,780", imageSrc: "/images/category/wedding-rings/grid-4.png" },
-  { name: "Silent Glow Ring", price: "$3,850", imageSrc: "/images/category/wedding-rings/grid-5.png" },
-  { name: "Halo Ring", price: "$2,290", imageSrc: "/images/category/wedding-rings/grid-6.png" },
-  { name: "Eclipse Ring", price: "$5,400", imageSrc: "/images/category/wedding-rings/grid-7.png" },
-  { name: "Golden Pulse Ring", price: "$3,050", imageSrc: "/images/category/wedding-rings/grid-8.png" },
-  { name: "Muse Ring", price: "$2,950", imageSrc: "/images/category/wedding-rings/grid-9.png" },
-  { name: "Aura Ring", price: "$3,920", imageSrc: "/images/category/wedding-rings/grid-10.png" },
-  { name: "Celeste Ring", price: "$2,150", imageSrc: "/images/category/wedding-rings/grid-11.png" },
-  { name: "Éclat Ring", price: "$4,300", imageSrc: "/images/category/wedding-rings/grid-12.png" },
+  { name: "Noir Signet Ring", price: "$2,450", imageSrc: "/images/category/wedding-rings/grid-8.png", href: "/product/ring-jardin-de-los-placeres-maxi" },
+  { name: "Luna Diamond Band", price: "$3,180", imageSrc: "/images/category/wedding-rings/grid-3.png" },
+  { name: "Obsidian Ring", price: "$4,900", imageSrc: "/images/category/wedding-rings/grid-5.png" },
+  { name: "Pure Trace Ring", price: "$2,780", imageSrc: "/images/category/wedding-rings/grid-1.png" },
+  { name: "Silent Glow Ring", price: "$3,650", imageSrc: "/images/category/wedding-rings/grid-7.png" },
+  { name: "Halo Ring", price: "$2,290", imageSrc: "/images/category/wedding-rings/grid-10.png" },
+  { name: "Eclipse Ring", price: "$5,400", imageSrc: "/images/category/wedding-rings/grid-11.png" },
+  { name: "Golden Pulse Ring", price: "$3,050", imageSrc: "/images/category/wedding-rings/grid-4.png" },
+  { name: "Muse Ring", price: "$2,860", imageSrc: "/images/category/wedding-rings/grid-6.png" },
+  { name: "Aura Ring", price: "$3,920", imageSrc: "/images/category/wedding-rings/grid-12.png" },
+  { name: "Celeste Ring", price: "$2,150", imageSrc: "/images/category/wedding-rings/grid-9.png" },
+  { name: "Éclat Ring", price: "$4,300", imageSrc: "/images/category/wedding-rings/grid-2.png" },
   { name: "Luna Chain", price: "$3,400", imageSrc: "/images/category/wedding-rings/grid-13.png" },
-  { name: "Quiet Glow", price: "$2,850", imageSrc: "/images/category/wedding-rings/grid-14.png" },
-  { name: "Soft Gravity", price: "$3,780", imageSrc: "/images/category/wedding-rings/grid-15.png" },
-  { name: "Noir Element", price: "$4,150", imageSrc: "/images/category/wedding-rings/grid-16.png" },
+  { name: "Quiet Glow", price: "$2,650", imageSrc: "/images/category/wedding-rings/grid-14.png" },
+  { name: "Soft Gravity", price: "$3,780", imageSrc: "/images/category/wedding-rings/grid-16.png" },
+  { name: "Noir Element", price: "$4,150", imageSrc: "/images/category/wedding-rings/grid-15.png" },
 ];
 
 export default function WeddingRingsPage() {
@@ -64,7 +61,7 @@ export default function WeddingRingsPage() {
       />
 
       <div className={styles.gridSection}>
-        <ProductGrid products={products} />
+        <ProductGrid products={products} priceTop={40} />
       </div>
 
       <div className={styles.exploreMoreWrap}>

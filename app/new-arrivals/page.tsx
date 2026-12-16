@@ -50,10 +50,10 @@ export default function NewArrivalsPage() {
       </p>
 
       {/* No filter chips on this page per Figma — count + sort button only */}
-      <FilterBar productCount={32} buttonLetterSpacing={0.84} />
+      <FilterBar productCount={32} />
 
       <div className={styles.gridSection}>
-        <ProductGrid products={rowOne} infoHeight={96} priceFontSize={12} />
+        <ProductGrid products={rowOne} imageHeight={532} infoHeight={96} priceFontSize={12} />
       </div>
 
       {/* ---------- Editorial banner (1:1887) ---------- */}
@@ -75,8 +75,8 @@ export default function NewArrivalsPage() {
       </div>
 
       <div className={styles.gridSection}>
-        <ProductGrid products={rowTwo} infoHeight={96} priceFontSize={12} />
-        <ProductGrid products={rowThree} infoHeight={96} priceFontSize={12} />
+        <ProductGrid products={rowTwo} imageHeight={533} infoHeight={93} priceFontSize={12} priceTop={39} />
+        <ProductGrid products={rowThree} imageHeight={532} infoHeight={93} priceFontSize={12} nameTop={14} />
       </div>
 
       <div className={styles.exploreMoreWrap}>

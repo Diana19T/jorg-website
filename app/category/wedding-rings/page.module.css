@@ -6,7 +6,7 @@
 .intro {
   width: 668px;
   margin: 0 auto;
-  padding: 43px 0 40px;
+  padding: 43px 0 0;
   text-align: center;
   font-family: var(--font-arial);
   font-weight: 400;
@@ -23,12 +23,17 @@
 .exploreMoreWrap {
   display: flex;
   justify-content: center;
-  padding: 42px 32px 128px;
+  padding: 45px 32px 128px;
 }
 
 .exploreMore {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 204px;
+  height: 50px;
+  padding: 13px 0 0;
   border: 1px solid #1d1d1d;
-  padding: 15px 22px 17px;
   font-family: var(--font-arial);
   font-weight: 400;
   font-size: 14px;

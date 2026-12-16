@@ -51,13 +51,13 @@
 .bannerText {
   position: absolute;
   left: 50%;
-  top: 325px;
+  top: 327px;
   transform: translateX(-50%);
   width: 393.83px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 26px;
 }
 
 .bannerParagraph {
@@ -73,7 +73,7 @@
 
 .bannerLink {
   position: relative;
-  padding-bottom: 6px;
+  padding-bottom: 5px;
   font-family: var(--font-inter);
   font-weight: 500;
   font-size: 14px;
@@ -88,12 +88,17 @@
 .exploreMoreWrap {
   display: flex;
   justify-content: center;
-  padding: 60px 32px 128px;
+  padding: 46px 32px 128px;
 }
 
 .exploreMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 162px;
+  height: 50px;
+  padding: 0;
   border: 1px solid #1d1d1d;
-  padding: 15px 22px 17px;
   font-family: var(--font-arial);
   font-weight: 700;
   font-size: 11px;

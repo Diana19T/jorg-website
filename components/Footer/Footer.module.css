@@ -36,7 +36,7 @@
   width: 527px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
 }
 
 .stayInformed {
@@ -46,14 +46,14 @@
   width: 527px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
 }
 
 .introBlock {
   display: flex;
   flex-direction: column;
   gap: 17px;
-  margin-bottom: 27px;
+  margin-bottom: 28px;
 }
 
 .heading {
@@ -74,7 +74,7 @@
   line-height: 18px;
   letter-spacing: 0.3px;
   color: var(--color-text-secondary);
-  max-width: 420px;
+  white-space: nowrap;
 }
 
 .textLink {
@@ -91,16 +91,16 @@
   width: 107px;
   height: 1px;
   border: none;
-  background: var(--color-divider);
-  margin: 8px 0 0;
+  background: var(--color-text-primary);
+  margin: 6px 0 0;
 }
 
 .dividerLong {
   width: 416px;
   height: 1px;
   border: none;
-  background: var(--color-divider);
-  margin: 12px 0 0; /* gap12 between form group and divider, per Figma node 54:3151 */
+  background: var(--color-text-primary);
+  margin: 11px 0 0;
 }
 
 .emailForm {
@@ -108,10 +108,20 @@
   align-items: center;
   gap: 12px;
   width: 416px;
+  height: 18px;
+}
+
+.emailLabel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
 }
 
 .emailForm input {
   flex: 1;
+  min-width: 0;
+  padding: 0;
+  height: 18px;
   border: none;
   outline: none;
   background: transparent;
@@ -156,7 +166,7 @@
 .linksRow nav {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   width: 246px;
 }
 
@@ -173,7 +183,7 @@
 .columnList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .columnList a {
@@ -192,9 +202,8 @@
 
 .copyright {
   position: absolute;
-  left: 50%;
+  left: var(--page-margin);
   top: 620px;
-  transform: translateX(-50%);
   margin: 0;
   opacity: 0.6;
   font-family: var(--font-arial);
@@ -205,4 +214,17 @@
   text-transform: uppercase;
   color: var(--color-text-copyright);
   white-space: nowrap;
+}
+
+/* Figma: the Follow column sits ~2px lower than the other three */
+.linksRow nav:last-child {
+  padding-top: 1px;
+}
+.linksRow nav:last-child .columnList {
+  margin-top: 1px;
+}
+
+/* Figma: Store locator body copy runs slightly wider than Stay informed's */
+.storeLocator .body {
+  letter-spacing: 0.46px;
 }
