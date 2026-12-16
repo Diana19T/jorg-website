@@ -23,7 +23,13 @@ export function ImageGallery({ images }: ImageGalleryProps) {
         <div key={image.src} className={styles.slide} style={{ background: image.background }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image.src} alt={image.alt} className={styles.image} />
-          {i === 0 && <div className={styles.scrollPill} aria-hidden="true" />}
+          {i === 0 && (
+            <div className={styles.dots} aria-hidden="true">
+              {images.map((_, d) => (
+                <span key={d} className={styles.dot} data-active={d === images.length - 1} />
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </div>

@@ -19,15 +19,24 @@
   object-fit: cover;
 }
 
-/* Component 44 — a simple vertical pill/scroll indicator (plain rounded bar,
-   recreated in CSS rather than downloaded: trivial single-shape geometry,
-   not a multi-path icon glyph). Figma position: left 32px, top 765px. */
-.scrollPill {
+/* Slide indicator: three 12px dots (two outlined, one filled), left 32px / top 765px. */
+.dots {
   position: absolute;
   left: 32px;
   top: 765px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dot {
   width: 12px;
-  height: 42px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.7);
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--color-black);
+  background: var(--color-white);
+}
+
+.dot[data-active="true"] {
+  background: var(--color-black);
 }
