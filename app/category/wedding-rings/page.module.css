@@ -50,7 +50,7 @@
 }
 
 /* ---------- Mobile (Category mobile design, 430px wide) ---------- */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .page {
     width: 100%;
     overflow-x: clip;

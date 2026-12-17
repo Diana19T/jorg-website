@@ -13,7 +13,7 @@
   right: 0;
   z-index: 100;
   width: 511px;
-  height: 100vh;
+  height: calc(100vh / var(--site-zoom, 1)); /* keep full window height when the page is scaled */
   background: var(--color-white);
   font-family: var(--font-inter);
   color: #1d1d1d;
@@ -259,9 +259,10 @@
 }
 
 /* Mobile: the bag panel takes the full screen width. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .panel {
     width: 100%;
+    max-width: 511px; /* tablets: same width as on desktop */
     height: 100dvh;
   }
 

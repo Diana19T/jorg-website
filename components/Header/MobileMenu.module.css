@@ -72,6 +72,11 @@
   padding: 9px 20px 49px;
 }
 
+/* tablets: keep the section content at its phone width (390px) */
+.panel > * {
+  max-width: 390px;
+}
+
 .panel img {
   display: block;
   width: 100%;

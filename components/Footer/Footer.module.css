@@ -230,7 +230,7 @@
 }
 
 /* ---------- Mobile (Home Page mobile design, 430px wide) ---------- */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .footer {
     height: auto;
     padding-bottom: 23px;

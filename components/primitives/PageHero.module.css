@@ -48,7 +48,7 @@
 }
 
 /* ---------- Mobile: 416-418px photo, text bottom-left ---------- */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .hero {
     height: 417px;
   }

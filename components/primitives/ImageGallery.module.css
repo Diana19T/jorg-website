@@ -33,7 +33,7 @@
 
 .dots {
   position: sticky;
-  top: min(910px, calc(100vh - 90px));
+  top: min(910px, calc(100vh / var(--site-zoom, 1) - 90px));
   left: 32px;
   margin: 765px 0 0 32px;
   width: 12px;
@@ -66,7 +66,7 @@
 }
 
 /* Mobile (Product_Detail_Page_mobile): 430x490 slider, arrows on the photo, dots centred below */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .gallery {
     width: 100%;
   }
@@ -87,6 +87,7 @@
     flex: 0 0 100%;
     height: auto;
     aspect-ratio: 430 / 490;
+    max-height: 640px; /* tablets: keep the photo from filling the whole screen */
     scroll-snap-align: start;
   }
 
