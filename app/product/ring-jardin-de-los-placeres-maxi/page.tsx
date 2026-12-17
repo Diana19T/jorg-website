@@ -38,13 +38,15 @@ export default function ProductDetailPage() {
       <Header bottomRule />
       <div className={styles.headerSpacer} aria-hidden="true" />
 
-      <Breadcrumb
-        items={[
-          { label: "Jewelry", href: ROUTES.newArrivals },
-          { label: "Rings", href: ROUTES.category },
-          { label: "Ring Jardin de los Placeres Maxi" },
-        ]}
-      />
+      <div className={styles.crumbs}>
+        <Breadcrumb
+          items={[
+            { label: "Jewelry", href: ROUTES.newArrivals },
+            { label: "Rings", href: ROUTES.category },
+            { label: "Ring Jardin de los Placeres Maxi" },
+          ]}
+        />
+      </div>
 
       <div className={styles.mainRow}>
         <ImageGallery images={galleryImages} />
@@ -89,7 +91,9 @@ export default function ProductDetailPage() {
               </div>
             </SizePurchase>
 
-            <Accordion items={accordionItems} />
+            <div className={styles.accordionWrap}>
+              <Accordion items={accordionItems} />
+            </div>
           </div>
         </div>
       </div>

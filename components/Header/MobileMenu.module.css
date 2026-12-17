@@ -19,7 +19,7 @@
 }
 
 .item {
-  border-bottom: 1px solid #e4e4e4;
+  margin: 0;
 }
 
 .row {
@@ -27,9 +27,10 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 58px;
+  height: 59px;
   padding: 0;
   border: none;
+  border-bottom: 1px solid #e4e4e4;
   background: transparent;
   font-family: var(--font-arial);
   font-weight: 700;
@@ -51,20 +52,135 @@
   transform: rotate(90deg);
 }
 
-.subList {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 0;
-  padding: 2px 0 20px 12px;
-  list-style: none;
+/* Open section: a 30px white gap under the row, then a full-width #fafaf8 panel */
+.panel {
+  margin: 30px -20px 0;
+  padding: 16px 20px 43px;
+  background: #fafaf8;
+  border-bottom: 1px solid #e9e9e9;
 }
 
-.subList a {
+.panel[data-panel="collections"] {
+  padding: 3px 20px 86px;
+}
+
+.panel[data-panel="categories"] {
+  padding: 3px 20px 84px;
+}
+
+.panel[data-panel="highJewelry"] {
+  padding: 9px 20px 49px;
+}
+
+.panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Gift: three 390x271 tiles, 6px apart, caption on the photo */
+.giftTiles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.giftTile {
+  position: relative;
+  display: block;
+  aspect-ratio: 390 / 271;
+}
+
+.giftTile span {
+  position: absolute;
+  left: 14px;
+  bottom: 8px;
   font-family: var(--font-arial);
+  font-size: 13.5px;
+  line-height: 16px;
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Collections: 390x517 photo, list, three thumbnails, list */
+.collectionsHero {
+  display: block;
+  aspect-ratio: 390 / 517;
+  margin-bottom: 40px;
+}
+
+.collectionsThumbs,
+.highJewelryThumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7.5px;
+}
+
+.collectionsThumbs a {
+  aspect-ratio: 125 / 143;
+}
+
+.collectionsThumbs {
+  margin: 57px 0 25px;
+}
+
+.highJewelryThumbs {
+  margin-bottom: 39px;
+}
+
+.highJewelryThumbs a {
+  aspect-ratio: 125 / 145;
+}
+
+/* Categories: two 180x221 photos, then the four lists in a 2x2 grid (columns 200px apart) */
+.categoriesThumbs,
+.categoriesGroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 180px));
+  column-gap: 20px;
+}
+
+.categoriesThumbs {
+  margin-bottom: 40px;
+}
+
+.categoriesThumbs a {
+  aspect-ratio: 180 / 221;
+}
+
+.categoriesGroups {
+  row-gap: 60px;
+}
+
+.group {
+  font-family: var(--font-arial);
+  color: #000;
+}
+
+.groupTitle {
+  margin: 0 0 12px;
+  font-weight: 700;
   font-size: 14px;
+  line-height: 16px;
+}
+
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
   line-height: 18px;
-  color: var(--color-text-secondary);
+}
+
+.groupList a {
+  font-size: 15px;
+  line-height: 18px;
+  white-space: nowrap;
 }
 
 .contacts {
