@@ -3,11 +3,11 @@ import { Footer } from "@/components/Footer/Footer";
 import { Breadcrumb } from "@/components/primitives/Breadcrumb";
 import { ImageGallery } from "@/components/primitives/ImageGallery";
 import { Accordion } from "@/components/primitives/Accordion";
-import { ProductGrid } from "@/components/primitives/ProductGrid";
 import type { Product } from "@/components/primitives/ProductCard";
-import { ChevronLeftIcon, ChevronRightIcon, CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
+import { CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
 import { ROUTES } from "@/components/routes";
 import { SizePurchase } from "./SizePurchase";
+import { RelatedCarousel } from "./RelatedCarousel";
 import styles from "./page.module.css";
 
 const GALLERY_BASE = "/images/product/ring-jardin-de-los-placeres-maxi";
@@ -100,15 +100,7 @@ export default function ProductDetailPage() {
           see all
         </a>
 
-        <div className={styles.relatedGridWrap}>
-          <ProductGrid products={relatedProducts} infoHeight={93} priceTop={39} />
-          <button type="button" className={styles.carouselButton} data-side="prev" aria-label="Previous">
-            <ChevronLeftIcon size={12} />
-          </button>
-          <button type="button" className={styles.carouselButton} data-side="next" aria-label="Next">
-            <ChevronRightIcon size={12} />
-          </button>
-        </div>
+        <RelatedCarousel products={[...relatedProducts, ...relatedProducts]} />
       </section>
 
       <Footer />

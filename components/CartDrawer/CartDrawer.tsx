@@ -1,82 +1,128 @@
 "use client";
 
-import { ROUTES } from "@/components/routes";
+import { useEffect, useState } from "react";
+import { cart, cartCount, clampQty, formatMoney, useCart, type CartItem } from "@/components/cart/cartStore";
 import styles from "./CartDrawer.module.css";
-
-type CartItem = {
-  name: string;
-  sku: string;
-  price: string;
-  quantity: number;
-  imageSrc: string;
-};
-
-// Contents transcribed from the "Frame 21" (open bag) design export.
-const items: CartItem[] = [
-  { name: "Noir Signet Ring", sku: "0110.3", price: "$ 1,750.00", quantity: 1, imageSrc: "/images/cart/noir-signet-ring.png" },
-  { name: "Golden Pulse Ring", sku: "0110.3", price: "$ 1,000.00", quantity: 1, imageSrc: "/images/cart/golden-pulse-ring.png" },
-];
 
 type CartDrawerProps = {
   open: boolean;
   onClose: () => void;
 };
 
+/** Quantity box: minus / editable number / plus. Typed values are applied on blur or Enter. */
+function QuantityControl({ item }: { item: CartItem }) {
+  // While the field is being edited it shows the typed text, otherwise the cart value.
+  const [draft, setDraft] = useState<string | null>(null);
+
+  const commit = () => {
+    if (draft === null) return;
+    const n = clampQty(Number(draft));
+    setDraft(null);
+    if (n !== item.quantity) cart.setQuantity(item.id, n);
+  };
+
+  return (
+    <div className={styles.quantity}>
+      <button
+        type="button"
+        className={styles.qtyMinus}
+        aria-label="Decrease quantity"
+        disabled={item.quantity <= 1}
+        onClick={() => cart.setQuantity(item.id, item.quantity - 1)}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icons/qty-minus.svg" width={12} height={12} alt="" />
+      </button>
+      <input
+        className={styles.qtyValue}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        aria-label={`Quantity of ${item.name}`}
+        value={draft ?? String(item.quantity)}
+        onChange={(e) => setDraft(e.target.value.replace(/\D/g, "").slice(0, 2))}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.currentTarget.blur();
+        }}
+      />
+      <button
+        type="button"
+        className={styles.qtyPlus}
+        aria-label="Increase quantity"
+        onClick={() => cart.setQuantity(item.id, item.quantity + 1)}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icons/qty-plus.svg" width={12} height={12} alt="" />
+      </button>
+    </div>
+  );
+}
+
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
+  const items = useCart();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
+
+  const count = cartCount(items);
+  const currency = items[0]?.currency ?? "$";
+  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
 
   return (
     <>
       <div className={styles.overlay} onClick={onClose} aria-hidden="true" />
       <aside className={styles.panel} role="dialog" aria-modal="true" aria-label="Shopping bag">
-        <p className={styles.title}>{items.length} Product</p>
+        <p className={styles.title}>{count} Product</p>
         <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icons/close.svg" width={12} height={12} alt="" />
         </button>
 
-        <ul className={styles.items}>
-          {items.map((item, i) => (
-            <li key={item.name} className={styles.item}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <a href={ROUTES.product}>
-                <img src={item.imageSrc} alt={item.name} width={134} height={167} className={styles.image} />
-              </a>
-              <a href={ROUTES.product} className={styles.name}>
-                {item.name}
-              </a>
-              <p className={styles.price}>{item.price}</p>
-              <p className={styles.sku}>{item.sku}</p>
-              <div className={styles.quantity}>
-                <button type="button" className={styles.qtyMinus} aria-label="Decrease quantity">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/icons/qty-minus.svg" width={12} height={12} alt="" />
-                </button>
-                <span className={styles.qtyValue}>{item.quantity}</span>
-                <button type="button" className={styles.qtyPlus} aria-label="Increase quantity">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/icons/qty-plus.svg" width={12} height={12} alt="" />
-                </button>
-              </div>
-              <button type="button" className={styles.remove}>
-                Remove
-              </button>
-              {i < items.length - 1 && <hr className={styles.divider} />}
-            </li>
-          ))}
-        </ul>
+        {items.length === 0 ? (
+          <p className={styles.empty}>Your bag is empty</p>
+        ) : (
+          <>
+            <ul className={styles.items}>
+              {items.map((item, i) => (
+                <li key={item.id} className={styles.item}>
+                  <a href={item.href}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={item.imageSrc} alt={item.name} width={134} height={167} className={styles.image} />
+                  </a>
+                  <a href={item.href} className={styles.name}>
+                    {item.name}
+                  </a>
+                  <p className={styles.price}>{formatMoney(item.price * item.quantity, item.currency)}</p>
+                  {item.size && <p className={styles.sku}>Size {item.size}</p>}
+                  <QuantityControl item={item} />
+                  <button type="button" className={styles.remove} onClick={() => cart.remove(item.id)}>
+                    Remove
+                  </button>
+                  {i < items.length - 1 && <hr className={styles.divider} />}
+                </li>
+              ))}
+            </ul>
 
-        <div className={styles.footer}>
-          <hr className={styles.footerDivider} />
-          <p className={styles.subtotalLabel}>Subtotal</p>
-          <p className={styles.subtotalValue}>$ 2,750.00</p>
-          <button type="button" className={styles.checkout}>
-            Checkout
-          </button>
-          <button type="button" className={styles.viewBag}>
-            View shopping bag
-          </button>
-        </div>
+            <div className={styles.footer}>
+              <hr className={styles.footerDivider} />
+              <p className={styles.subtotalLabel}>Subtotal</p>
+              <p className={styles.subtotalValue}>{formatMoney(subtotal, currency)}</p>
+              <button type="button" className={styles.checkout}>
+                Checkout
+              </button>
+              <button type="button" className={styles.viewBag}>
+                View shopping bag
+              </button>
+            </div>
+          </>
+        )}
       </aside>
     </>
   );

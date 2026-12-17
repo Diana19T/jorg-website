@@ -106,6 +106,14 @@
   display: block;
 }
 
+/* Size section between two dividers: the lines sit 18px above / below the row */
+.sizeSection {
+  margin-top: 26px;
+  padding: 17px 0;
+  border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+}
+
 .sizeRow {
   display: flex;
   width: 100%;
@@ -116,7 +124,6 @@
   align-items: center;
   justify-content: space-between;
   height: 16px;
-  margin-top: 44px;
   font-family: var(--font-arial);
   font-weight: 400;
   font-size: 14px;
@@ -140,6 +147,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 20px;
+  padding-bottom: 3px;
 }
 
 .sizeOption {
@@ -186,7 +194,7 @@
   display: flex;
   flex-direction: column;
   gap: 25px;
-  margin-top: 35px;
+  margin-top: 17px;
   margin-bottom: 34px;
 }
 
@@ -300,9 +308,27 @@
   text-align: left;
 }
 
+.relatedTrack {
+  display: flex;
+  gap: 1px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.relatedTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.relatedSlide {
+  flex: 0 0 427px;
+  scroll-snap-align: start;
+}
+
 .carouselButton {
   position: absolute;
   top: 234px;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -318,4 +344,8 @@
 
 .carouselButton[data-side="next"] {
   right: 33px;
+}
+
+.carouselButton:disabled {
+  cursor: default;
 }

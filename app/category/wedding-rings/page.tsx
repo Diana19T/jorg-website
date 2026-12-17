@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/primitives/Breadcrumb";
 import { PageHero } from "@/components/primitives/PageHero";
 import { FilterBar } from "@/components/primitives/FilterBar";
 import { ProductGrid } from "@/components/primitives/ProductGrid";
+import { ExploreMore } from "@/components/primitives/ExploreMore";
 import type { Product } from "@/components/primitives/ProductCard";
 import { ROUTES } from "@/components/routes";
 import styles from "./page.module.css";
@@ -65,11 +66,16 @@ export default function WeddingRingsPage() {
         <ProductGrid products={products} priceTop={40} />
       </div>
 
-      <div className={styles.exploreMoreWrap}>
-        <button type="button" className={styles.exploreMore}>
-          Explore More
-        </button>
-      </div>
+      <ExploreMore
+        wrapClassName={styles.exploreMoreWrap}
+        buttonClassName={styles.exploreMore}
+        more={
+          <div className={styles.gridSection}>
+            {/* three more rows: copies of the first 12 cards */}
+            <ProductGrid products={products.slice(0, 12)} priceTop={40} />
+          </div>
+        }
+      />
 
       <Footer />
     </main>

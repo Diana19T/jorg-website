@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer/Footer";
 import { PageHero } from "@/components/primitives/PageHero";
 import { FilterBar } from "@/components/primitives/FilterBar";
 import { ProductGrid } from "@/components/primitives/ProductGrid";
+import { ExploreMore } from "@/components/primitives/ExploreMore";
 import type { Product } from "@/components/primitives/ProductCard";
 import { ROUTES } from "@/components/routes";
 import styles from "./page.module.css";
@@ -80,11 +81,17 @@ export default function NewArrivalsPage() {
         <ProductGrid products={rowThree} imageHeight={532} infoHeight={93} priceFontSize={12} nameTop={14} />
       </div>
 
-      <div className={styles.exploreMoreWrap}>
-        <button type="button" className={styles.exploreMore}>
-          Explore More
-        </button>
-      </div>
+      <ExploreMore
+        wrapClassName={styles.exploreMoreWrap}
+        buttonClassName={styles.exploreMore}
+        more={
+          <div className={styles.gridSection}>
+            <ProductGrid products={rowOne} imageHeight={532} infoHeight={96} priceFontSize={12} />
+            <ProductGrid products={rowTwo} imageHeight={533} infoHeight={93} priceFontSize={12} priceTop={39} />
+            <ProductGrid products={rowThree} imageHeight={532} infoHeight={93} priceFontSize={12} nameTop={14} />
+          </div>
+        }
+      />
 
       <Footer />
     </main>

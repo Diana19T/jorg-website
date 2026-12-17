@@ -50,8 +50,11 @@
 .items {
   position: absolute;
   top: 84px;
+  bottom: 178px;
   left: 0;
   width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -75,6 +78,7 @@
   position: absolute;
   left: 170px;
   top: 7.5px;
+  max-width: 200px; /* long names wrap before the price */
   font-weight: 400;
   font-size: 15px;
   line-height: 18px;
@@ -115,28 +119,50 @@
 .qtyMinus,
 .qtyPlus {
   position: absolute;
-  top: 10px;
-  width: 12px;
-  height: 12px;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  padding: 10px;
+  cursor: pointer;
 }
 
+/* glyphs stay at x=10 / x=71.6, the buttons just give them a bigger hit area */
 .qtyMinus {
-  left: 10px;
+  left: 0;
 }
 
 .qtyPlus {
-  left: 71.6px;
+  left: 61.6px;
+}
+
+.qtyMinus:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .qtyValue {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 8px;
+  left: 30px;
+  width: 30px;
+  top: 0;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
   text-align: center;
+  font-family: inherit;
   font-size: 13px;
   line-height: 16px;
   color: #242424;
+}
+
+.empty {
+  position: absolute;
+  left: 24px;
+  top: 84px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--color-text-secondary);
 }
 
 .remove {
