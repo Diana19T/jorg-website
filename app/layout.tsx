@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Palanquin_Dark, Inter } from "next/font/google";
+import { Palanquin_Dark, Inter, Poppins } from "next/font/google";
 import "./globals.css";
 
 // Figma logo layer (25:1533) uses font family "Palanquin Dark", style Regular, 24px, tracking 2.16px.
@@ -15,6 +15,14 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// PDP "Find your size / Size guide" line (Product_Detail_Page design) is set in Poppins Regular.
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -38,7 +46,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: zoomScript }} />
       </head>
-      <body className={`${palanquinDark.variable} ${inter.variable}`}>
+      <body className={`${palanquinDark.variable} ${inter.variable} ${poppins.variable}`}>
         {children}
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useSlideIn } from "@/components/primitives/useSlideIn";
 import styles from "./SizeGuide.module.css";
 
 /** JORG size, internal diameter / circumference (mm), Europe, USA / Canada */
@@ -30,6 +31,8 @@ type SizeGuideProps = {
 
 /** "Size guide" panel: slides over the page like the bag, with the dimmed background. */
 export function SizeGuide({ open, onClose, size, onSelect }: SizeGuideProps) {
+  const { mounted, shown } = useSlideIn(open);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -42,13 +45,13 @@ export function SizeGuide({ open, onClose, size, onSelect }: SizeGuideProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   // Rendered into <body> so no sticky / clipped ancestor on the page can move or cover it.
   return createPortal(
     <>
-      <div className={styles.overlay} onClick={onClose} aria-hidden="true" />
-      <aside className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
+      <div className={styles.overlay} data-shown={shown} onClick={onClose} aria-hidden="true" />
+      <aside className={styles.panel} data-shown={shown} role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
         <div className={styles.head}>
           <p className={styles.headTitle}>Size guide</p>
           <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
@@ -67,6 +70,30 @@ export function SizeGuide({ open, onClose, size, onSelect }: SizeGuideProps) {
             neither too warm nor too cold. Remember that sizes can differ slightly between your hands, so if you plan to
             wear your JORG ring on your right hand, measure that hand.
           </p>
+
+
+          <h3 className={styles.subtitle}>Measuring your finger</h3>
+          <ol className={styles.steps}>
+            <li>Use a piece of string, ribbon, a strip of paper or a tape measure.</li>
+            <li>Wrap it around the base of your finger and mark the point where the ends meet.</li>
+            <li>Lay the string or paper flat and measure its length in millimetres (mm).</li>
+            <li>Use the table below to find your ring size.</li>
+          </ol>
+
+          <h3 className={styles.subtitle}>Using a ring you already own</h3>
+          <ol className={styles.steps}>
+            <li>Choose a ring that fits the finger well.</li>
+            <li>Measure its internal diameter in millimetres (mm).</li>
+            <li>Use the table below to find the matching size in millimetres (mm).</li>
+          </ol>
+
+          <h3 className={styles.subtitle}>Helpful tips</h3>
+          <ul className={styles.tips}>
+            <li>Measure your finger at the end of the day.</li>
+            <li>Don&apos;t measure your finger when it is hot or cold.</li>
+            <li>Remember that your two hands differ slightly in size.</li>
+            <li>Make sure the size you choose leaves enough room for the ring to slide easily over the whole finger.</li>
+          </ul>
 
           <table className={styles.table}>
             <thead>
@@ -105,29 +132,6 @@ export function SizeGuide({ open, onClose, size, onSelect }: SizeGuideProps) {
               ))}
             </tbody>
           </table>
-
-          <h3 className={styles.subtitle}>Measuring your finger</h3>
-          <ol className={styles.steps}>
-            <li>Use a piece of string, ribbon, a strip of paper or a tape measure.</li>
-            <li>Wrap it around the base of your finger and mark the point where the ends meet.</li>
-            <li>Lay the string or paper flat and measure its length in millimetres (mm).</li>
-            <li>Use the table above to find your ring size.</li>
-          </ol>
-
-          <h3 className={styles.subtitle}>Using a ring you already own</h3>
-          <ol className={styles.steps}>
-            <li>Choose a ring that fits the finger well.</li>
-            <li>Measure its internal diameter in millimetres (mm).</li>
-            <li>Use the table above to find the matching size in millimetres (mm).</li>
-          </ol>
-
-          <h3 className={styles.subtitle}>Helpful tips</h3>
-          <ul className={styles.tips}>
-            <li>Measure your finger at the end of the day.</li>
-            <li>Don&apos;t measure your finger when it is hot or cold.</li>
-            <li>Remember that your two hands differ slightly in size.</li>
-            <li>Make sure the size you choose leaves enough room for the ring to slide easily over the whole finger.</li>
-          </ul>
         </div>
       </aside>
     </>,
