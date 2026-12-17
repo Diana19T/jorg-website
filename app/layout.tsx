@@ -23,13 +23,21 @@ export const metadata: Metadata = {
   description: "JORG — handmade luxury jewelry.",
 };
 
+const DESIGN_WIDTH = 1710;
+
+// Runs before the page paints: scales the desktop design to the window width (see globals.css).
+const zoomScript = `(function(){var d=document.documentElement;function f(){var w=d.clientWidth||window.innerWidth;d.style.setProperty("--site-zoom",String(w>=1024?w/${DESIGN_WIDTH}:1))}f();window.addEventListener("resize",f);if(window.ResizeObserver)new ResizeObserver(f).observe(d)})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: zoomScript }} />
+      </head>
       <body className={`${palanquinDark.variable} ${inter.variable}`}>
         {children}
       </body>

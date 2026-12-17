@@ -1,6 +1,6 @@
 import type { ImgHTMLAttributes } from "react";
 
-export const MOBILE_MEDIA = "(max-width: 767px)";
+export const MOBILE_MEDIA = "(max-width: 1023px)";
 
 type ResponsiveImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   src: string;

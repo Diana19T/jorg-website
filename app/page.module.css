@@ -290,7 +290,7 @@
 }
 
 /* ---------- Mobile (Home Page mobile design, 430px wide) ---------- */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .page {
     width: 100%;
     padding-bottom: 0;
@@ -307,7 +307,8 @@
 
   .heroTitle {
     top: 431px;
-    padding: 0 60px;
+    /* a 310px text box (two lines, as in the design) that shrinks on narrow phones */
+    padding: 0 max(16px, calc(50% - 155px));
     white-space: normal;
     font-size: 26px;
     line-height: 31px;
@@ -344,6 +345,8 @@
   .bannerTitle {
     top: auto;
     bottom: 47.7px;
+    padding: 0 16px;
+    white-space: normal; /* long titles wrap upwards on narrow phones */
     font-size: 20px;
     line-height: 20px;
     letter-spacing: 0;
@@ -356,7 +359,9 @@
 
   .banner[data-mobile-align="left"] .bannerTitle {
     left: 32px;
+    right: 16px;
     width: auto;
+    padding: 0;
     text-align: left;
   }
 

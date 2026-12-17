@@ -43,7 +43,7 @@
 }
 
 /* ---------- Mobile (Collection page mobile design) ---------- */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .section,
   .section[data-has-button="false"] {
     padding: 33px 26px 37px;
