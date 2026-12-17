@@ -18,7 +18,7 @@
   top: 100%;
   left: 0;
   width: 100%;
-  padding-bottom: 32px;
+  padding-bottom: 19px;
   background: var(--color-white);
   font-family: var(--font-inter);
   opacity: 0;
@@ -33,19 +33,21 @@
   transform: none;
 }
 
-/* ---------- search field: 72px row with a 1px rule ---------- */
+/* ---------- search field: 63px row with a 1px rule (Product_Detail_Page search design) ---------- */
 
 .field {
   display: flex;
   align-items: center;
-  gap: 26px;
-  height: 72px;
-  margin: 0 var(--page-margin);
-  border-bottom: 1px solid #e9e9e9;
+  gap: 19px;
+  height: 64px;
+  margin: 0 24px 0 21px;
+  border-bottom: 1px solid #ececec;
 }
 
 .fieldIcon {
   flex: 0 0 auto;
+  width: 20px; /* the glyph inside the icon is 16px, as in the design */
+  height: 20px;
   opacity: 0.85;
 }
 
@@ -57,9 +59,15 @@
   outline: none;
   background: transparent;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 16px;
   color: #1d1d1d;
   caret-color: #1d1d1d;
+}
+
+/* no focus outline around the text field (the global input:focus-visible ring) */
+.input:focus,
+.input:focus-visible {
+  outline: none;
 }
 
 .input::placeholder {
@@ -74,21 +82,20 @@
 
 .columns {
   display: flex;
-  gap: 75px;
-  padding: 24px var(--page-margin) 0;
+  gap: 65px;
+  padding: 21px 0 0;
 }
 
 .categories {
-  width: 374px;
-  margin-left: calc(-1 * var(--page-margin) + 6px); /* row highlight starts near the screen edge */
+  width: 319px;
 }
 
 .categories .heading {
-  padding-left: calc(var(--page-margin) - 6px);
+  padding-left: 22px;
 }
 
 .heading {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 11px;
   line-height: 14px;
   letter-spacing: 1.6px;
@@ -108,9 +115,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 44px;
-  padding: 0 28px 0 calc(var(--page-margin) - 6px);
-  font-size: 17px;
+  height: 38px;
+  padding: 0 26px 0 22px;
+  font-size: 15px;
   color: #1d1d1d;
 }
 
@@ -121,15 +128,19 @@
 }
 
 .count {
-  font-size: 13px;
+  font-size: 12px;
   color: #8a8784;
+}
+
+.popular .list {
+  padding-top: 2px;
 }
 
 .searchRow {
   display: flex;
   align-items: center;
-  height: 42px;
-  font-size: 17px;
+  height: 36px;
+  font-size: 15px;
   color: #1d1d1d;
 }
 
@@ -139,11 +150,11 @@
 }
 
 .empty {
-  height: 44px;
-  padding-left: calc(var(--page-margin) - 6px);
+  height: 38px;
+  padding-left: 22px;
   display: flex;
   align-items: center;
-  font-size: 15px;
+  font-size: 14px;
   color: #8a8784;
 }
 
