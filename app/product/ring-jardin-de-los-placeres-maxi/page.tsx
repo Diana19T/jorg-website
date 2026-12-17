@@ -5,9 +5,9 @@ import { ImageGallery } from "@/components/primitives/ImageGallery";
 import { Accordion } from "@/components/primitives/Accordion";
 import { ProductGrid } from "@/components/primitives/ProductGrid";
 import type { Product } from "@/components/primitives/ProductCard";
-import { ChevronLeftIcon, ChevronRightIcon, ChevronRightSmallIcon, CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
+import { ChevronLeftIcon, ChevronRightIcon, CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
 import { ROUTES } from "@/components/routes";
-import { AddToBagButton } from "./AddToBagButton";
+import { SizePurchase } from "./SizePurchase";
 import styles from "./page.module.css";
 
 const GALLERY_BASE = "/images/product/ring-jardin-de-los-placeres-maxi";
@@ -76,19 +76,7 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            <div className={styles.sizeRow}>
-              <span>Find your size</span>
-              <ChevronRightSmallIcon className={styles.sizeIcon} />
-            </div>
-
-            <div className={styles.buyBlock}>
-              <div className={styles.buttonStack}>
-                <AddToBagButton className={styles.addToBag} />
-                <button type="button" className={styles.buyNow}>
-                  Buy Now
-                </button>
-              </div>
-
+            <SizePurchase>
               <div className={styles.linksRow}>
                 <a href="#" className={styles.linkWithIcon}>
                   <CalendarIcon />
@@ -99,7 +87,7 @@ export default function ProductDetailPage() {
                   Find a store
                 </a>
               </div>
-            </div>
+            </SizePurchase>
 
             <Accordion items={accordionItems} />
           </div>

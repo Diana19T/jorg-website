@@ -108,6 +108,11 @@
 
 .sizeRow {
   display: flex;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   align-items: center;
   justify-content: space-between;
   height: 16px;
@@ -122,6 +127,59 @@
 
 .sizeIcon {
   margin-right: 3px;
+  transition: transform 0.2s ease;
+}
+
+.sizeIcon[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+/* Size picker (Component 20): 52x36 boxes, 8px apart */
+.sizePicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.sizeOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--color-black);
+  background: transparent;
+  font-family: var(--font-arial);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--color-black);
+  cursor: pointer;
+}
+
+.sizeOption:hover {
+  background: rgba(148, 148, 148, 0.12);
+}
+
+.sizeOption[aria-checked="true"] {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.sizeWarning {
+  margin: 0;
+  padding: 13px 16px;
+  border: 1px solid #1d1d1d;
+  background: #f7f5f2;
+  font-family: var(--font-arial);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #1d1d1d;
 }
 
 .buyBlock {
