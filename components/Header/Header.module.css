@@ -114,3 +114,59 @@
   line-height: 16px;
   text-align: center;
 }
+
+.menuButton {
+  display: none;
+}
+
+/* ---------- Mobile (header_menu_mobile / *_mobile designs, 430px wide) ---------- */
+@media (max-width: 767px) {
+  .header {
+    position: sticky;
+    top: 0;
+  }
+
+  .bar {
+    height: 60px;
+  }
+
+  .menuButton {
+    display: flex;
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .logo {
+    left: 50%;
+    top: 9px;
+    transform: translateX(-50%);
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .nav,
+  .accountButton {
+    display: none !important;
+  }
+
+  .actions {
+    right: 16px;
+    top: 15px;
+    gap: 9px;
+  }
+
+  .actions img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bagCount {
+    top: -2px;
+    right: -4px;
+  }
+}

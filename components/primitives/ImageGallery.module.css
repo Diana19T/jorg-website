@@ -56,3 +56,31 @@
 .dot[data-active="true"] {
   background: var(--color-black);
 }
+
+/* Mobile: full-width photos stacked, dots stay pinned near the bottom of the screen. */
+@media (max-width: 767px) {
+  .gallery {
+    width: 100%;
+  }
+
+  .slide {
+    height: auto;
+    aspect-ratio: 430 / 470;
+  }
+
+  .dots {
+    top: min(440px, calc(100dvh - 70px));
+    left: 16px;
+    margin: 400px 0 0 16px;
+    gap: 4px;
+  }
+
+  .dot,
+  .dots {
+    width: 10px;
+  }
+
+  .dot {
+    height: 10px;
+  }
+}

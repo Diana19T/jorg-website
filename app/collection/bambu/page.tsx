@@ -2,6 +2,7 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { CollectionSection } from "@/components/primitives/CollectionSection";
 import { ROUTES } from "@/components/routes";
+import { ResponsiveImage } from "@/components/primitives/ResponsiveImage";
 import styles from "./page.module.css";
 
 const IMG = "/images/collection/bambu";
@@ -15,8 +16,12 @@ export default function BambuCollectionPage() {
       <div className={styles.hero}>
         <h1 className={styles.heroTitle}>Bambú</h1>
         <div className={styles.heroBannerWrap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${IMG}/hero-banner.png`} alt="Bambú collection" className={styles.heroBanner} />
+          <ResponsiveImage
+            src={`${IMG}/hero-banner.png`}
+            mobileSrc="/images/mobile/collection-hero.jpg"
+            alt="Bambú collection"
+            className={styles.heroBanner}
+          />
         </div>
       </div>
 
@@ -91,6 +96,7 @@ export default function BambuCollectionPage() {
         bodyColor="#131313"
         bodyWidth={568}
         buttonLabel="View details"
+        mobileHeadingWidth={240}
       />
 
       {/* ---------- Closing image + JORG wordmark (1:2025 / 1:2027) ---------- */}

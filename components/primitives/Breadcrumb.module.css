@@ -47,3 +47,14 @@
 .separator[data-before-current="true"] {
   color: var(--color-black);
 }
+
+@media (max-width: 767px) {
+  .breadcrumb {
+    padding: 19px 17px 20px;
+  }
+
+  .list,
+  .item {
+    gap: 10px;
+  }
+}

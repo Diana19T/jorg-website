@@ -43,6 +43,7 @@ export default function NewArrivalsPage() {
         titleWidth={243}
         imageSrc={`${IMG}/hero.png`}
         imageAlt="New Arrivals"
+        mobileImageSrc="/images/mobile/new-arrivals-hero.jpg"
       />
 
       <p className={styles.intro}>

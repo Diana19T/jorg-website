@@ -41,3 +41,38 @@
   text-transform: uppercase;
   background: transparent;
 }
+
+/* ---------- Mobile (Collection page mobile design) ---------- */
+@media (max-width: 767px) {
+  .section,
+  .section[data-has-button="false"] {
+    padding: 33px 26px 37px;
+  }
+
+  .section[data-has-button="false"] {
+    padding-bottom: 25px;
+  }
+
+  .heading {
+    max-width: var(--m-heading-width, none);
+    margin: 0 0 13px;
+    font-size: 16px;
+    line-height: 17px;
+    letter-spacing: 1.4px;
+  }
+
+  .body {
+    width: auto !important;
+    margin-bottom: 13.5px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .button {
+    padding-bottom: 1px;
+    border-bottom: 1.5px solid currentColor;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0.3px;
+  }
+}

@@ -257,3 +257,84 @@
   color: var(--color-black);
   letter-spacing: 0.3px;
 }
+
+/* Mobile: the bag panel takes the full screen width. */
+@media (max-width: 767px) {
+  .panel {
+    width: 100%;
+    height: 100dvh;
+  }
+
+  .title {
+    left: 16px;
+  }
+
+  .close {
+    left: auto;
+    right: 18px;
+  }
+
+  .image {
+    left: 16px;
+    width: 110px;
+    height: 137px;
+  }
+
+  .name,
+  .sku,
+  .quantity {
+    left: 138px;
+  }
+
+  .name {
+    max-width: calc(100% - 138px - 96px);
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .price {
+    right: 16px;
+    font-size: 12px;
+  }
+
+  .sku {
+    top: 52px;
+    font-size: 12px;
+  }
+
+  .quantity {
+    top: 96px;
+  }
+
+  .remove {
+    right: 16px;
+    top: 104px;
+    font-size: 12px;
+  }
+
+  .item {
+    height: 170px;
+  }
+
+  .divider {
+    top: 152px;
+  }
+
+  .subtotalLabel {
+    left: 16px;
+  }
+
+  .subtotalValue {
+    right: 16px;
+  }
+
+  .checkout,
+  .viewBag {
+    left: 16px;
+    width: calc(100% - 32px);
+  }
+
+  .empty {
+    left: 16px;
+  }
+}

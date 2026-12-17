@@ -349,3 +349,102 @@
 .carouselButton:disabled {
   cursor: default;
 }
+
+/* ---------- Mobile (no dedicated design: gallery on top, details stacked below) ---------- */
+@media (max-width: 767px) {
+  .page {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .mainRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .infoPanel {
+    position: static;
+    width: auto;
+    padding: 28px 16px 40px;
+    gap: 24px;
+  }
+
+  .titleBlock {
+    gap: 14px;
+  }
+
+  .title {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .price {
+    font-size: 15px;
+  }
+
+  .detailsBlock {
+    width: auto;
+  }
+
+  .swatch {
+    width: 56px;
+    height: 56px;
+  }
+
+  .sizePicker {
+    gap: 6px;
+  }
+
+  .sizeOption {
+    width: 48px;
+  }
+
+  .addToBag,
+  .buyNow {
+    height: 48px;
+    font-size: 13px;
+  }
+
+  .linksRow {
+    height: auto;
+    gap: 12px;
+  }
+
+  .linkWithIcon {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .related {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+
+  .relatedTitle {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .relatedSeeAll {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .relatedGridWrap {
+    margin-top: 28px;
+    margin-left: 0;
+  }
+
+  .relatedTrack {
+    gap: 3px;
+  }
+
+  .relatedSlide {
+    flex: 0 0 calc((100% - 3px) / 2);
+  }
+
+  .carouselButton {
+    display: none;
+  }
+}

@@ -228,3 +228,121 @@
 .storeLocator .body {
   letter-spacing: 0.46px;
 }
+
+/* ---------- Mobile (Home Page mobile design, 430px wide) ---------- */
+@media (max-width: 767px) {
+  .footer {
+    height: auto;
+    padding-bottom: 23px;
+  }
+
+  .dividerTop {
+    position: static;
+    display: block;
+  }
+
+  .dividerMid {
+    display: none;
+  }
+
+  .top,
+  .storeLocator,
+  .stayInformed,
+  .linksRow,
+  .copyright {
+    position: static;
+  }
+
+  .storeLocator,
+  .stayInformed {
+    width: auto;
+    padding: 0 16px;
+  }
+
+  .storeLocator {
+    padding-top: 29px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .stayInformed {
+    padding-top: 29px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .introBlock {
+    gap: 9px;
+    margin-bottom: 17px;
+  }
+
+  .stayInformed .introBlock {
+    gap: 19px;
+    margin-bottom: 26px;
+  }
+
+  .heading {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 18px;
+  }
+
+  .body,
+  .storeLocator .body {
+    white-space: normal;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0.3px;
+    padding-right: 40px;
+  }
+
+  .stayInformed .body {
+    line-height: 18px;
+  }
+
+  .textLink {
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .dividerShort {
+    width: 101px;
+    margin-top: 3px;
+  }
+
+  .emailForm,
+  .dividerLong {
+    width: 100%;
+  }
+
+  .emailForm input {
+    font-size: 15px;
+  }
+
+  .dividerLong {
+    margin-top: 4px;
+  }
+
+  .linksRow {
+    display: grid;
+    grid-template-columns: 227px 1fr;
+    gap: 46px 0;
+    padding: 28px 16px 0;
+  }
+
+  .linksRow nav {
+    width: auto;
+    gap: 18px;
+  }
+
+  .columnList {
+    gap: 18px;
+  }
+
+  .copyright {
+    margin-top: 41px;
+    padding-left: 16px;
+    font-size: 12px;
+  }
+}

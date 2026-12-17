@@ -88,3 +88,65 @@
   background: #161513;
   color: var(--color-white);
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .bar,
+  .bar[data-has-chips="false"] {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    margin: 0;
+    border-bottom: none;
+  }
+
+  .chips {
+    align-self: stretch;
+    gap: 18px;
+    height: 47px;
+    padding: 0 17px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    height: auto;
+    padding: 15px 0 3px;
+    font-size: 13px;
+    line-height: 13px;
+  }
+
+  .chip[data-active="true"] {
+    font-weight: 400;
+  }
+
+  .right,
+  .bar[data-has-chips="false"] .right {
+    flex: none;
+    justify-content: space-between;
+    margin: 0;
+    padding: 20px 18px 25px;
+  }
+
+  .bar[data-has-chips="false"] .right {
+    padding: 24px 18px 15px;
+  }
+
+  .count {
+    font-size: 12px;
+    line-height: 12px;
+  }
+
+  .filterButton {
+    width: 138px;
+    height: 31px;
+    font-size: 11px;
+    letter-spacing: 1px !important;
+  }
+}

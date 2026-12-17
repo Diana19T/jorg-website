@@ -4,9 +4,11 @@ import { Footer } from "@/components/Footer/Footer";
 import { ProductCard } from "@/components/primitives/ProductCard";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons/Icon";
 import { ROUTES } from "@/components/routes";
+import { ResponsiveImage } from "@/components/primitives/ResponsiveImage";
 import styles from "./page.module.css";
 
 const IMG = "/images/home";
+const MOBILE = "/images/mobile";
 
 /** Positions below are in px from the top of each section, measured on the Home Page design export. */
 type BannerProps = {
@@ -20,21 +22,46 @@ type BannerProps = {
   linkTop?: number;
   /** extra underline length past the end of the label */
   underlineExtra?: number;
+  /** phone layout: text block aligned left instead of centred */
+  mobileAlignLeft?: boolean;
+  /** phone layout: banner height */
+  mobileHeight?: number;
 };
 
-function Banner({ image, alt, title, linkLabel, href, dark, titleTop = 838.5, linkTop = 893.75, underlineExtra = 0 }: BannerProps) {
+function Banner({
+  image,
+  alt,
+  title,
+  linkLabel,
+  href,
+  dark,
+  titleTop = 838.5,
+  linkTop = 893.75,
+  underlineExtra = 0,
+  mobileAlignLeft,
+  mobileHeight = 350,
+}: BannerProps) {
   return (
-    <section className={styles.banner} data-dark={dark ? "true" : undefined}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${IMG}/${image}.jpg`} alt={alt} className={styles.bannerImage} />
-      <h2 className={styles.bannerTitle} style={{ top: titleTop }}>
-        {title}
-      </h2>
-      <a
-        href={href}
-        className={styles.textLink}
-        style={{ top: linkTop, "--ul-extra": `${underlineExtra}px` } as CSSProperties}
-      >
+    <section
+      className={styles.banner}
+      data-dark={dark ? "true" : undefined}
+      data-mobile-align={mobileAlignLeft ? "left" : undefined}
+      style={
+        {
+          "--title-top": `${titleTop}px`,
+          "--link-top": `${linkTop}px`,
+          "--m-height": `${mobileHeight}px`,
+        } as CSSProperties
+      }
+    >
+      <ResponsiveImage
+        src={`${IMG}/${image}.jpg`}
+        mobileSrc={`${MOBILE}/home-${image}.jpg`}
+        alt={alt}
+        className={styles.bannerImage}
+      />
+      <h2 className={styles.bannerTitle}>{title}</h2>
+      <a href={href} className={`${styles.textLink} ${styles.bannerLink}`} style={{ "--ul-extra": `${underlineExtra}px` } as CSSProperties}>
         {linkLabel}
       </a>
     </section>
@@ -93,8 +120,12 @@ export default function HomePage() {
 
       {/* ---------- Hero ---------- */}
       <section className={styles.hero}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${IMG}/hero.jpg`} alt="Handmade luxury for women" className={styles.bannerImage} />
+        <ResponsiveImage
+          src={`${IMG}/hero.jpg`}
+          mobileSrc={`${MOBILE}/home-hero.jpg`}
+          alt="Handmade luxury for women"
+          className={styles.bannerImage}
+        />
         <h1 className={styles.heroTitle}>Handmade Luxury For Women</h1>
         <a href={ROUTES.collection} className={`${styles.textLink} ${styles.heroLink}`}>
           Discover the collection
@@ -108,7 +139,7 @@ export default function HomePage() {
       {/* ---------- Intro ---------- */}
       <section className={styles.intro}>
         <p className={styles.introText}>
-          Jewelry is a quiet expression of individuality, created for women who value presence
+          Jewelry is a quiet expression of individuality, created for women who value presence{" "}
           <br />
           over perfection. Every piece is designed to become part of your personal story
         </p>
@@ -171,6 +202,7 @@ export default function HomePage() {
         linkLabel="Search for stores"
         href="#"
         titleTop={838}
+        mobileHeight={384}
       />
 
       {/* ---------- Service In JORG ---------- */}
@@ -178,13 +210,21 @@ export default function HomePage() {
         <SectionHead title="Service In JORG" href="#" underlineTop={17.25} linkTop={41.5} linkSize={16} dx={-1} />
         <div className={styles.serviceRow}>
           <a href="#" className={styles.serviceItem}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${IMG}/service-packaging.jpg`} alt="Signature packaging" className={styles.serviceImage} />
+            <ResponsiveImage
+              src={`${IMG}/service-packaging.jpg`}
+              mobileSrc={`${MOBILE}/home-service-packaging.jpg`}
+              alt="Signature packaging"
+              className={styles.serviceImage}
+            />
             <span className={styles.serviceLabel}>Signature Packaging</span>
           </a>
           <a href="#" className={styles.serviceItem}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${IMG}/service-engraving.jpg`} alt="Custom engraving" className={styles.serviceImage} />
+            <ResponsiveImage
+              src={`${IMG}/service-engraving.jpg`}
+              mobileSrc={`${MOBILE}/home-service-engraving.jpg`}
+              alt="Custom engraving"
+              className={styles.serviceImage}
+            />
             <span className={styles.serviceLabel}>Custom Engraving</span>
           </a>
         </div>
@@ -199,6 +239,8 @@ export default function HomePage() {
         titleTop={835.5}
         linkTop={891.75}
         underlineExtra={5.5}
+        mobileAlignLeft
+        mobileHeight={384}
       />
 
       <div className={styles.beforeFooter} />
