@@ -106,22 +106,23 @@
   display: block;
 }
 
-/* "Find your size / Size guide" line right above the size picker */
+/* "Find your size / Size guide" line right above the size picker (Poppins 14px) */
 .guideRow {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: 26px;
-  font-family: var(--font-arial);
-  font-size: 14px;
-  line-height: 16px;
-  color: #1d1d1d;
+  margin-top: 32px;
+  font-family: var(--font-poppins), var(--font-arial);
+  font-size: 13px;
+  line-height: 18px;
+  color: #161616;
 }
 
 .guideLink {
-  padding: 0 0 3px;
+  padding: 0;
+  line-height: 15px;
   border: none;
-  border-bottom: 1px solid currentColor;
+  border-bottom: 1px solid #8a8a8a;
   background: transparent;
   font: inherit;
   color: inherit;
@@ -132,8 +133,15 @@
   opacity: 0.7;
 }
 
+/* "Select size" row: no dividers, text and chevron inset 14px */
 .guideRow + .sizeSection {
-  margin-top: 16px;
+  margin-top: 31px;
+  padding: 0 7px 0 14px;
+  border: none;
+}
+
+.guideRow + .sizeSection + .buyBlock {
+  margin-top: 32px;
 }
 
 /* Size section between two dividers: the lines sit 18px above / below the row */
@@ -291,6 +299,11 @@
 
 .linkWithIcon:hover {
   border-bottom-color: var(--color-text-secondary);
+}
+
+/* Product details / Shipping / Payment: no divider lines (Product_Detail_Page design) */
+.accordionWrap > * > * {
+  border: none !important;
 }
 
 /* ---------- Related products ("Curated For You") ---------- */
@@ -455,6 +468,7 @@
 
   .guideRow + .sizeSection {
     margin-top: 22px;
+    padding: 0;
   }
 
   .sizeRow {
@@ -469,7 +483,8 @@
     width: 48px;
   }
 
-  .buyBlock {
+  .buyBlock,
+  .guideRow + .sizeSection + .buyBlock {
     gap: 19px;
     margin-top: 31px;
     margin-bottom: 15px;
@@ -495,10 +510,6 @@
   .linkWithIcon {
     gap: 12px;
     font-size: 13px;
-  }
-
-  .accordionWrap > * > * {
-    border: none !important;
   }
 
   .accordionWrap button {

@@ -23,11 +23,14 @@
 /*
  * Slide indicator (Component 44): three 12px dots at left 32px / top 765px of the first photo.
  * The track spans the whole gallery so the dots stay fixed on screen while it scrolls
- * (never lower than 90px above the bottom of the window), then leave with the last photo.
+ * (their bottom never lower than 48px above the bottom of the window: 90px - 42px dots;
+ * on tall windows the 910px cap leaves more). The track ends that same distance above the
+ * bottom of the last photo, so at the end of the gallery the dots keep their gap instead of
+ * sliding down to the photo's edge.
  */
 .dotsTrack {
   position: absolute;
-  inset: 0;
+  inset: 0 0 max(48px, calc(100vh / var(--site-zoom, 1) - 952px));
   pointer-events: none;
 }
 

@@ -62,7 +62,7 @@ export function SizePurchase({ children }: { children?: ReactNode }) {
           aria-controls="size-picker"
           onClick={() => setOpen((o) => !o)}
         >
-          <span>{size ? `Size ${size}` : "Find your size"}</span>
+          <span>{size ? `Size ${size}` : "Select size"}</span>
           <ChevronRightSmallIcon className={styles.sizeIcon} data-open={open} />
         </button>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cart, cartCount, clampQty, formatMoney, useCart, type CartItem } from "@/components/cart/cartStore";
+import { useSlideIn } from "@/components/primitives/useSlideIn";
 import styles from "./CartDrawer.module.css";
 
 type CartDrawerProps = {
@@ -61,6 +62,7 @@ function QuantityControl({ item }: { item: CartItem }) {
 
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const items = useCart();
+  const { mounted, shown } = useSlideIn(open);
 
   useEffect(() => {
     if (!open) return;
@@ -69,7 +71,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   const count = cartCount(items);
   const currency = items[0]?.currency ?? "$";
@@ -77,8 +79,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
   return (
     <>
-      <div className={styles.overlay} onClick={onClose} aria-hidden="true" />
-      <aside className={styles.panel} role="dialog" aria-modal="true" aria-label="Shopping bag">
+      <div className={styles.overlay} data-shown={shown} onClick={onClose} aria-hidden="true" />
+      <aside className={styles.panel} data-shown={shown} role="dialog" aria-modal="true" aria-label="Shopping bag">
         <p className={styles.title}>{count} Product</p>
         <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
           {/* eslint-disable-next-line @next/next/no-img-element */}
