@@ -46,3 +46,39 @@
   position: relative;
   top: -1px;
 }
+
+/* ---------- Mobile: 416-418px photo, text bottom-left ---------- */
+@media (max-width: 767px) {
+  .hero {
+    height: 417px;
+  }
+
+  .textBlock {
+    left: 36px;
+    top: auto;
+    bottom: 18px;
+    transform: none;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    line-height: 14px;
+    text-align: left;
+  }
+
+  .title {
+    width: auto !important;
+    top: 0;
+    font-size: 26px;
+    line-height: 30px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .hero[data-mobile-tone="light"] .eyebrow,
+  .hero[data-mobile-tone="light"] .title {
+    color: var(--color-white);
+  }
+}

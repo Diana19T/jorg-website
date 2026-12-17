@@ -156,3 +156,10 @@
 .hjTextColumn > div {
   gap: 25px;
 }
+
+/* Desktop-only: on phones the burger menu replaces the mega-menu */
+@media (max-width: 767px) {
+  .overlay {
+    display: none;
+  }
+}

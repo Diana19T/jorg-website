@@ -48,6 +48,8 @@ export default function WeddingRingsPage() {
         title="Wedding Rings"
         imageSrc="/images/category/wedding-rings/hero.png"
         imageAlt="Wedding Rings"
+        mobileImageSrc="/images/mobile/category-hero.jpg"
+        mobileTone="light"
       />
 
       <p className={styles.intro}>

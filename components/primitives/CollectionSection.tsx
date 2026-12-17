@@ -9,6 +9,8 @@ type CollectionSectionProps = {
   bodyWidth: number;
   buttonLabel?: string;
   buttonHref?: string;
+  /** phone layout: narrower heading so it wraps like the mobile design */
+  mobileHeadingWidth?: number;
 };
 
 export function CollectionSection({
@@ -19,10 +21,14 @@ export function CollectionSection({
   bodyWidth,
   buttonLabel,
   buttonHref = ROUTES.product,
+  mobileHeadingWidth,
 }: CollectionSectionProps) {
   return (
     <div className={styles.section} data-has-button={Boolean(buttonLabel)}>
-      <h2 className={styles.heading} style={{ color: headingColor }}>
+      <h2
+        className={styles.heading}
+        style={{ color: headingColor, ...(mobileHeadingWidth ? { ["--m-heading-width" as string]: `${mobileHeadingWidth}px` } : {}) }}
+      >
         {heading}
       </h2>
       <p className={styles.body} style={{ color: bodyColor, width: bodyWidth }}>

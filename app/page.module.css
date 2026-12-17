@@ -38,6 +38,7 @@
 }
 
 .bannerTitle {
+  top: var(--title-top);
   font-size: 32px;
   line-height: 32px;
   letter-spacing: -0.85px;
@@ -55,6 +56,10 @@
   white-space: nowrap;
   text-transform: uppercase;
   color: inherit;
+}
+
+.bannerLink {
+  top: var(--link-top);
 }
 
 .textLink::after {
@@ -282,4 +287,240 @@
 
 .beforeFooter {
   height: 128px;
+}
+
+/* ---------- Mobile (Home Page mobile design, 430px wide) ---------- */
+@media (max-width: 767px) {
+  .page {
+    width: 100%;
+    padding-bottom: 0;
+    overflow-x: clip;
+  }
+
+  .banner {
+    height: var(--m-height);
+  }
+
+  .hero {
+    height: 562px;
+  }
+
+  .heroTitle {
+    top: 431px;
+    padding: 0 60px;
+    white-space: normal;
+    font-size: 26px;
+    line-height: 31px;
+    letter-spacing: 1.5px;
+  }
+
+  .heroLink {
+    top: 506px;
+    --ul-top: 14.8px;
+  }
+
+  .textLink {
+    font-size: 13px;
+    line-height: 13px;
+    letter-spacing: 0.55px;
+  }
+
+  .heroLink.textLink {
+    letter-spacing: 0.15px;
+  }
+
+  .textLink::after {
+    right: 0;
+    top: 14.8px;
+  }
+
+  .heroDots {
+    top: 536px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 5px;
+  }
+
+  .bannerTitle {
+    top: auto;
+    bottom: 47.7px;
+    font-size: 20px;
+    line-height: 20px;
+    letter-spacing: 0;
+  }
+
+  .bannerLink {
+    top: auto;
+    bottom: 23.8px;
+  }
+
+  .banner[data-mobile-align="left"] .bannerTitle {
+    left: 32px;
+    width: auto;
+    text-align: left;
+  }
+
+  .banner[data-mobile-align="left"] .bannerLink {
+    left: 32px;
+    transform: none;
+  }
+
+  .intro {
+    height: 155px;
+    padding: 55px 29px 0;
+  }
+
+  .introText {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .introText br {
+    display: none;
+  }
+
+  /* section heads */
+  .sectionTitle {
+    top: 0;
+    font-size: 20px;
+    line-height: 20px;
+  }
+
+  .categories .sectionTitle {
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  .seeAll {
+    top: 30.5px;
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .seeAll::after {
+    top: 13.5px;
+  }
+
+  /* categories: one row that scrolls sideways */
+  .categories {
+    height: auto;
+    padding: 48px 0 42px;
+  }
+
+  .categoryGrid,
+  .bestsellerTrack {
+    display: flex;
+    gap: 4px;
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .categoryGrid::-webkit-scrollbar,
+  .bestsellerTrack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .categoryGrid {
+    margin: 64px 0 0;
+  }
+
+  .categoryTile {
+    flex: 0 0 196px;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  .categoryImage {
+    width: 196px;
+    height: 225px;
+  }
+
+  .categoryLabel {
+    position: static;
+    display: block;
+    margin-top: 4px;
+    padding-left: 4px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* bestsellers */
+  .bestsellers {
+    height: auto;
+    padding: 48px 0 0;
+  }
+
+  .bestsellerTrack {
+    margin: 56px 0 0;
+  }
+
+  .bestsellerCard {
+    flex: 0 0 196px;
+    width: 196px;
+    scroll-snap-align: start;
+  }
+
+  .bestsellerCard a {
+    height: auto !important;
+  }
+
+  .bestsellerCard img {
+    height: 236px !important;
+  }
+
+  .bestsellerCard a > div {
+    height: 94px !important;
+  }
+
+  .bestsellerCard p:first-child {
+    top: 9.3px !important;
+    left: 8px;
+    font-size: 13px;
+  }
+
+  .bestsellerCard p:last-child {
+    top: 25px !important;
+    left: 8px;
+    font-size: 12px !important;
+  }
+
+  .carouselButton {
+    display: none;
+  }
+
+  /* service */
+  .service {
+    height: auto;
+    padding: 47.3px 0 46px;
+  }
+
+  .serviceRow {
+    gap: 6px;
+    margin: 64.7px 0 0;
+    padding: 0 7px;
+  }
+
+  .serviceItem {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .serviceImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 203 / 202;
+  }
+
+  .serviceLabel {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .beforeFooter {
+    height: 18px;
+  }
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { SearchIcon, BagIcon, UserIcon } from "@/components/icons/Icon";
 import { MegaMenu, type MegaMenuKey } from "./MegaMenu";
+import { MobileMenu } from "./MobileMenu";
 import { CartDrawer } from "@/components/CartDrawer/CartDrawer";
 import { cartCount, useCart } from "@/components/cart/cartStore";
 import { ROUTES } from "@/components/routes";
@@ -32,6 +33,7 @@ const navItems: NavItem[] = [
 export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const bagCount = cartCount(useCart());
 
   // "Add to Bag" on the product page opens the bag drawer via this event.
@@ -41,9 +43,30 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
     return () => window.removeEventListener("jorg:open-cart", open);
   }, []);
 
+  // The mobile menu covers the page: stop the page behind it from scrolling.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
+
   return (
     <header className={styles.header} onMouseLeave={() => setActiveMenu(null)}>
-      <div className={styles.bar} data-rule={bottomRule}>
+      <div className={styles.bar} data-rule={bottomRule} data-menu-open={menuOpen}>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-label={menuOpen ? "Close menu" : "Menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={menuOpen ? "/icons/menu-close.svg" : "/icons/menu.svg"} width={24} height={24} alt="" />
+        </button>
         <a href={ROUTES.home} className={styles.logo} aria-label="JORG home">
           JORG
         </a>
@@ -73,18 +96,22 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
             type="button"
             className={styles.bagButton}
             aria-label={bagCount ? `Bag, ${bagCount} items` : "Bag"}
-            onClick={() => setCartOpen(true)}
+            onClick={() => {
+              setMenuOpen(false);
+              setCartOpen(true);
+            }}
           >
             <BagIcon alt="" />
             {bagCount > 0 && <span className={styles.bagCount}>{bagCount > 99 ? "99+" : bagCount}</span>}
           </button>
-          <button type="button" aria-label="Account">
+          <button type="button" aria-label="Account" className={styles.accountButton}>
             <UserIcon alt="" />
           </button>
         </div>
       </div>
 
       <MegaMenu activeKey={activeMenu} />
+      <MobileMenu open={menuOpen} />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </header>
   );

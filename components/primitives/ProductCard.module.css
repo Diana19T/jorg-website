@@ -43,3 +43,35 @@
   line-height: 18px;
   color: var(--color-text-secondary);
 }
+
+/* ---------- Mobile: 2-up grid cards (New Arrivals / Category mobile designs) ---------- */
+@media (max-width: 767px) {
+  .card {
+    height: auto !important;
+  }
+
+  .image {
+    height: auto !important;
+    aspect-ratio: 213.5 / 257;
+  }
+
+  .info {
+    height: 54px !important;
+  }
+
+  .name {
+    top: 7px !important;
+    left: 11px;
+    right: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .price {
+    top: 22.5px !important;
+    left: 11px;
+    font-size: 12px !important;
+  }
+}
