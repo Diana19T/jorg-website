@@ -1,0 +1,191 @@
+/* Size guide panel: same overlay and 511px right-hand panel as the bag (CartDrawer). */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(0, 0, 0, 0.49);
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 511px;
+  height: calc(100vh / var(--site-zoom, 1));
+  background: var(--color-white);
+  font-family: var(--font-arial);
+  color: #1d1d1d;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  height: 62px;
+  padding: 0 24px;
+  border-bottom: 1px solid #e5e4dd;
+}
+
+.headTitle {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -10px;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* everything under the header scrolls */
+.body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 24px 48px;
+}
+
+.title {
+  margin: 0 0 14px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.text,
+.steps,
+.tips {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #58544e;
+}
+
+.subtitle {
+  margin: 32px 0 10px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+.steps,
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 20px;
+}
+
+.steps {
+  list-style: decimal;
+}
+
+.tips {
+  list-style: disc;
+}
+
+/* ---------- size table ---------- */
+
+.table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: left;
+}
+
+.table th {
+  padding: 0 8px 18px 0;
+  border-bottom: 1px solid #e6e6e6;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  vertical-align: bottom;
+}
+
+.table td {
+  height: 56px;
+  padding: 0 8px 0 0;
+  border-bottom: 1px solid #e6e6e6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tr[data-selected="true"] td {
+  background: #fafaf8;
+}
+
+.checkCell {
+  width: 42px;
+  padding-left: 12px !important;
+}
+
+.check {
+  appearance: none;
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #1d1d1d;
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.check:checked {
+  background: #1d1d1d;
+  box-shadow: inset 0 0 0 3px var(--color-white);
+}
+
+/* phones: full width, tablets: same 511px as on desktop */
+@media (max-width: 1023px) {
+  .panel {
+    width: 100%;
+    max-width: 511px;
+    height: 100dvh;
+  }
+
+  .head {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .body {
+    padding: 24px 16px 40px;
+  }
+
+  .table {
+    font-size: 13px;
+  }
+
+  .table th {
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .table td {
+    height: 50px;
+  }
+
+  .checkCell {
+    width: 32px;
+    padding-left: 4px !important;
+  }
+}
