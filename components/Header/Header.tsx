@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { SearchIcon, BagIcon, UserIcon } from "@/components/icons/Icon";
 import { MegaMenu, type MegaMenuKey } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
+import { SearchPanel } from "./SearchPanel";
 import { CartDrawer } from "@/components/CartDrawer/CartDrawer";
 import { cartCount, useCart } from "@/components/cart/cartStore";
 import { ROUTES } from "@/components/routes";
@@ -34,6 +35,8 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
   const bagCount = cartCount(useCart());
 
   // "Add to Bag" on the product page opens the bag drawer via this event.
@@ -62,7 +65,10 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
           aria-label={menuOpen ? "Close menu" : "Menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((o) => !o)}
+          onClick={() => {
+            setSearchOpen(false);
+            setMenuOpen((o) => !o);
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={menuOpen ? "/icons/menu-close.svg" : "/icons/menu.svg"} width={24} height={24} alt="" />
@@ -77,7 +83,7 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
               <li
                 key={item.label}
                 className={styles.navItem}
-                onMouseEnter={() => setActiveMenu(item.menuKey ?? null)}
+                onMouseEnter={() => setActiveMenu(searchOpen ? null : (item.menuKey ?? null))}
               >
                 {/* Real destination becomes a Next.js <Link> once routing is wired up. */}
                 <a href={item.href ?? "#"} aria-haspopup={item.menuKey ? "true" : undefined} aria-expanded={item.menuKey ? activeMenu === item.menuKey : undefined}>
@@ -89,7 +95,16 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
         </nav>
 
         <div className={styles.actions}>
-          <button type="button" aria-label="Search">
+          <button
+            type="button"
+            aria-label={searchOpen ? "Close search" : "Search"}
+            aria-expanded={searchOpen}
+            onClick={() => {
+              setMenuOpen(false);
+              setActiveMenu(null);
+              setSearchOpen((o) => !o);
+            }}
+          >
             <SearchIcon alt="" />
           </button>
           <button
@@ -98,6 +113,7 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
             aria-label={bagCount ? `Bag, ${bagCount} items` : "Bag"}
             onClick={() => {
               setMenuOpen(false);
+              setSearchOpen(false);
               setCartOpen(true);
             }}
           >
@@ -112,6 +128,7 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
 
       <MegaMenu activeKey={activeMenu} />
       <MobileMenu open={menuOpen} />
+      <SearchPanel open={searchOpen} onClose={closeSearch} />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </header>
   );

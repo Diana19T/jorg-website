@@ -1,0 +1,201 @@
+/* Search drop-down: white panel right under the header, the page behind it dimmed. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40; /* under the header (50), so the header bar is not dimmed */
+  background: rgba(0, 0, 0, 0.49);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.overlay[data-shown="true"] {
+  opacity: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding-bottom: 32px;
+  background: var(--color-white);
+  font-family: var(--font-inter);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+.panel[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- search field: 72px row with a 1px rule ---------- */
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  height: 72px;
+  margin: 0 var(--page-margin);
+  border-bottom: 1px solid #e9e9e9;
+}
+
+.fieldIcon {
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+
+.input {
+  flex: 1 1 auto;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 18px;
+  color: #1d1d1d;
+  caret-color: #1d1d1d;
+}
+
+.input::placeholder {
+  color: #9a9794;
+}
+
+.input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* ---------- categories / popular searches ---------- */
+
+.columns {
+  display: flex;
+  gap: 75px;
+  padding: 24px var(--page-margin) 0;
+}
+
+.categories {
+  width: 374px;
+  margin-left: calc(-1 * var(--page-margin) + 6px); /* row highlight starts near the screen edge */
+}
+
+.categories .heading {
+  padding-left: calc(var(--page-margin) - 6px);
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #8a8784;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 28px 0 calc(var(--page-margin) - 6px);
+  font-size: 17px;
+  color: #1d1d1d;
+}
+
+.categoryRow:hover,
+.categoryRow:focus-visible {
+  background: #f5f4f2;
+  outline: none;
+}
+
+.count {
+  font-size: 13px;
+  color: #8a8784;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  font-size: 17px;
+  color: #1d1d1d;
+}
+
+.searchRow:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.empty {
+  height: 44px;
+  padding-left: calc(var(--page-margin) - 6px);
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #8a8784;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel {
+    transition: none;
+  }
+}
+
+/* ---------- phones and tablets: columns stack ---------- */
+@media (max-width: 1023px) {
+  .panel {
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+
+  .field {
+    gap: 14px;
+    height: 56px;
+    margin: 0 16px;
+  }
+
+  .input {
+    font-size: 16px; /* 16px keeps iOS from zooming into the field */
+  }
+
+  .columns {
+    flex-direction: column;
+    gap: 28px;
+    padding: 20px 16px 0;
+  }
+
+  .categories {
+    width: auto;
+    margin: 0 -16px;
+  }
+
+  .categories .heading,
+  .categoryRow,
+  .empty {
+    padding-left: 16px;
+  }
+
+  .categoryRow {
+    padding-right: 16px;
+    font-size: 15px;
+  }
+
+  .searchRow {
+    height: 38px;
+    font-size: 15px;
+  }
+}
