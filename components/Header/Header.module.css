@@ -25,7 +25,7 @@
 .logo {
   position: absolute;
   left: var(--page-margin);
-  top: 12px;
+  top: 11px;
   font-family: var(--font-palanquin-dark);
   font-weight: 400;
   font-size: 24px;

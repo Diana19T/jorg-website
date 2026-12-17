@@ -3,27 +3,20 @@ import type { ImgHTMLAttributes, SVGProps } from "react";
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 type RasterIconProps = ImgHTMLAttributes<HTMLImageElement> & { size?: number };
 
-/**
- * Header icons — cropped directly from the client-provided production sprite
- * sheet (`icons/Component 8.png`, matching Figma frame `4:1503`) at the exact
- * local coordinates Figma reports for each glyph:
- *   search -> (20, 92, 24, 24)   bag -> (92, 20, 24, 24)   user -> (92, 572, 24, 24)
- * These are the real production assets, not redrawn approximations.
- * Source sprite is native 24x24 (1x) — no higher-resolution export was provided.
- */
+/** Header icons: vector glyphs cut 1:1 from the Home Page design export (24x24 boxes). */
 export function SearchIcon({ size = 24, alt = "Search", ...props }: RasterIconProps) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icons/search.png" width={size} height={size} alt={alt} {...props} />;
+  return <img src="/icons/search.svg" width={size} height={size} alt={alt} {...props} />;
 }
 
 export function BagIcon({ size = 24, alt = "Bag", ...props }: RasterIconProps) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icons/bag.png" width={size} height={size} alt={alt} {...props} />;
+  return <img src="/icons/bag.svg" width={size} height={size} alt={alt} {...props} />;
 }
 
 export function UserIcon({ size = 24, alt = "Account", ...props }: RasterIconProps) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icons/user.png" width={size} height={size} alt={alt} {...props} />;
+  return <img src="/icons/user.svg" width={size} height={size} alt={alt} {...props} />;
 }
 
 /**
