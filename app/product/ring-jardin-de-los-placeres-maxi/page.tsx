@@ -8,6 +8,7 @@ import { CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
 import { ROUTES } from "@/components/routes";
 import { SizePurchase } from "./SizePurchase";
 import { RelatedCarousel } from "./RelatedCarousel";
+import { payment, productDetails, shippingAndReturns } from "./productInfo";
 import styles from "./page.module.css";
 
 const GALLERY_BASE = "/images/product/ring-jardin-de-los-placeres-maxi";
@@ -23,7 +24,11 @@ const swatches = [
   { src: `${GALLERY_BASE}/swatch-2.png`, alt: "8KT white gold", active: false },
 ];
 
-const accordionItems = [{ label: "Product details" }, { label: "Shipping & Returns" }, { label: "Payment" }];
+const accordionItems = [
+  { label: "Product details", content: productDetails },
+  { label: "Shipping & Returns", content: shippingAndReturns },
+  { label: "Payment", content: payment },
+];
 
 const relatedProducts: Product[] = [
   { name: "Luna Chain", price: "$3,400", imageSrc: "/images/product/related/luna-chain.png" },

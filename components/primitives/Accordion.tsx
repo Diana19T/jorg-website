@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { PlusIcon } from "@/components/icons/Icon";
 import styles from "./Accordion.module.css";
 
 export type AccordionItem = {
   label: string;
-  content?: string;
+  content?: ReactNode;
 };
 
 export function Accordion({ items }: { items: AccordionItem[] }) {
@@ -25,7 +25,7 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
             <span className={styles.label}>{item.label}</span>
             <PlusIcon className={styles.chevron} data-open={openIndex === i} />
           </button>
-          {openIndex === i && item.content && <p className={styles.content}>{item.content}</p>}
+          {openIndex === i && item.content && <div className={styles.content}>{item.content}</div>}
         </div>
       ))}
     </div>
