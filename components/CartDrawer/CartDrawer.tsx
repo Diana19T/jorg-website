@@ -119,8 +119,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               <button type="button" className={styles.checkout}>
                 Checkout
               </button>
-              <button type="button" className={styles.viewBag}>
-                View shopping bag
+              <button type="button" className={styles.viewBag} onClick={onClose}>
+                Continue shopping
               </button>
             </div>
           </>

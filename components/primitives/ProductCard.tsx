@@ -31,8 +31,10 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <a href={href} className={styles.card} style={{ height: imageHeight + infoHeight }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={imageSrc} alt={name} width={427} height={imageHeight} className={styles.image} style={{ height: imageHeight }} />
+      <div className={styles.media}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={imageSrc} alt={name} width={427} height={imageHeight} className={styles.image} style={{ height: imageHeight }} />
+      </div>
       <div className={styles.info} style={{ height: infoHeight }}>
         <p className={styles.name} style={{ top: nameTop }}>
           {name}

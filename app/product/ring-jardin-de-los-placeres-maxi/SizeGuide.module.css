@@ -1,4 +1,4 @@
-/* Size guide panel: same overlay and 511px right-hand panel as the bag (CartDrawer). */
+/* Size guide panel: same overlay and 655px right-hand panel as the bag (CartDrawer). */
 
 .overlay {
   position: fixed;
@@ -14,7 +14,7 @@
   z-index: 100;
   display: flex;
   flex-direction: column;
-  width: 511px;
+  width: 655px;
   height: calc(100vh / var(--site-zoom, 1));
   background: var(--color-white);
   font-family: var(--font-arial);
@@ -56,14 +56,14 @@
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 28px 24px 48px;
+  padding: 32px 24px 56px;
 }
 
 .title {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-weight: 700;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 22px;
   letter-spacing: 0.3px;
   text-transform: uppercase;
 }
@@ -72,16 +72,16 @@
 .steps,
 .tips {
   margin: 0;
-  font-size: 14px;
-  line-height: 21px;
+  font-size: 15px;
+  line-height: 23px;
   color: #58544e;
 }
 
 .subtitle {
-  margin: 32px 0 10px;
+  margin: 36px 0 12px;
   font-weight: 700;
-  font-size: 14px;
-  line-height: 18px;
+  font-size: 15px;
+  line-height: 20px;
   text-transform: uppercase;
 }
 
@@ -89,8 +89,8 @@
 .tips {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-left: 20px;
+  gap: 8px;
+  padding-left: 22px;
 }
 
 .steps {
@@ -105,25 +105,25 @@
 
 .table {
   width: 100%;
-  margin-top: 36px;
+  margin-top: 40px;
   border-collapse: collapse;
-  font-size: 14px;
-  line-height: 18px;
+  font-size: 15px;
+  line-height: 20px;
   text-align: left;
 }
 
 .table th {
-  padding: 0 8px 18px 0;
+  padding: 0 12px 18px 0;
   border-bottom: 1px solid #e6e6e6;
   font-weight: 700;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 17px;
   vertical-align: bottom;
 }
 
 .table td {
-  height: 56px;
-  padding: 0 8px 0 0;
+  height: 60px;
+  padding: 0 12px 0 0;
   border-bottom: 1px solid #e6e6e6;
   vertical-align: middle;
   white-space: nowrap;
@@ -134,8 +134,8 @@
 }
 
 .checkCell {
-  width: 42px;
-  padding-left: 12px !important;
+  width: 48px;
+  padding-left: 14px !important;
 }
 
 .check {
@@ -154,11 +154,11 @@
   box-shadow: inset 0 0 0 3px var(--color-white);
 }
 
-/* phones: full width, tablets: same 511px as on desktop */
+/* phones: full width, tablets: same 655px as on desktop */
 @media (max-width: 1023px) {
   .panel {
     width: 100%;
-    max-width: 511px;
+    max-width: 655px;
     height: 100dvh;
   }
 
@@ -169,6 +169,13 @@
 
   .body {
     padding: 24px 16px 40px;
+  }
+
+  .text,
+  .steps,
+  .tips {
+    font-size: 14px;
+    line-height: 21px;
   }
 
   .table {

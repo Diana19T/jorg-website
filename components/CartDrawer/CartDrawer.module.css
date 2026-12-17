@@ -1,4 +1,4 @@
-/* Open bag panel — geometry from the "Frame 21" design export (panel x=1199, 511px wide). */
+/* Open bag panel — Product_Detail_Page design: 655px wide (x=1055), contents keep the "Frame 21" sizes. */
 
 .overlay {
   position: fixed;
@@ -12,7 +12,7 @@
   top: 0;
   right: 0;
   z-index: 100;
-  width: 511px;
+  width: 655px;
   height: calc(100vh / var(--site-zoom, 1)); /* keep full window height when the page is scaled */
   background: var(--color-white);
   font-family: var(--font-inter);
@@ -36,7 +36,7 @@
 
 .close {
   position: absolute;
-  left: 473px;
+  left: 613px;
   top: 20px;
   width: 12px;
   height: 12px;
@@ -78,7 +78,7 @@
   position: absolute;
   left: 170px;
   top: 7.5px;
-  max-width: 200px; /* long names wrap before the price */
+  max-width: 340px; /* long names wrap before the price */
   font-weight: 400;
   font-size: 15px;
   line-height: 18px;
@@ -204,6 +204,7 @@
 
 .footerDivider {
   top: 0;
+  width: calc(100% - 25px);
 }
 
 .subtotalLabel,
@@ -232,7 +233,7 @@
 .viewBag {
   position: absolute;
   left: 24px;
-  width: 463px;
+  width: 607px;
   height: 36px;
   display: flex;
   align-items: center;
@@ -262,7 +263,7 @@
 @media (max-width: 1023px) {
   .panel {
     width: 100%;
-    max-width: 511px; /* tablets: same width as on desktop */
+    max-width: 655px; /* tablets: same width as on desktop */
     height: 100dvh;
   }
 
