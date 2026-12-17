@@ -1,0 +1,285 @@
+.page {
+  width: 1710px;
+  margin: 0 auto;
+  padding-bottom: 4px; /* the design frame ends 4px below the footer */
+}
+
+/* ---------- Shared full-bleed banners (950px) ---------- */
+.banner,
+.hero {
+  position: relative;
+  width: 100%;
+  height: 950px;
+  overflow: hidden;
+  color: var(--color-white);
+}
+
+.banner[data-dark="true"] {
+  color: var(--color-black);
+}
+
+.bannerImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bannerTitle,
+.heroTitle {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-inter);
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bannerTitle {
+  font-size: 32px;
+  line-height: 32px;
+  letter-spacing: -0.85px;
+}
+
+/* Underlined uppercase text link, 16px Inter, underline 1px */
+.textLink {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.textLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(-1 * var(--ul-extra, 0px));
+  top: var(--ul-top, 16.5px);
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- Hero (836px under the 67px header) ---------- */
+.hero {
+  height: 836px;
+}
+
+.heroTitle {
+  top: 685.5px;
+  font-size: 38px;
+  line-height: 38px;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+}
+
+.heroLink {
+  top: 753.5px;
+  --ul-top: 18.5px;
+}
+
+.heroDots {
+  position: absolute;
+  top: 790px;
+  left: 843px;
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--color-white);
+  border-radius: 50%;
+}
+
+.dotActive {
+  background: var(--color-white);
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  height: 224px;
+  padding-top: 89.5px;
+}
+
+.introText {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 30px;
+  text-align: center;
+  color: var(--color-black);
+}
+
+/* ---------- Section heading + SEE ALL ---------- */
+.sectionHead {
+  position: relative;
+  height: 0;
+}
+
+.sectionTitle {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-black);
+}
+
+.seeAll {
+  position: absolute;
+  top: var(--top, 41.5px);
+  left: calc(50% + var(--dx, 0px));
+  transform: translateX(-50%);
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: var(--fs, 14px);
+  line-height: var(--fs, 14px);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-black);
+}
+
+.seeAll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--ul-top);
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- Categories ---------- */
+.categories {
+  height: 1365px;
+  padding-top: 95px;
+}
+
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 405px);
+  column-gap: 10px;
+  row-gap: 74.5px;
+  margin: 115px 0 0 32px;
+}
+
+.categoryTile {
+  display: block;
+  position: relative;
+  height: 476.5px;
+}
+
+.categoryImage {
+  display: block;
+  width: 405px;
+  height: 476.5px;
+  object-fit: cover;
+}
+
+.categoryLabel {
+  position: absolute;
+  top: 493px;
+  left: 8px;
+  font-family: var(--font-arial);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--color-black);
+}
+
+/* ---------- Bestsellers ---------- */
+.bestsellers {
+  height: 941px;
+  padding-top: 96px;
+  overflow: hidden;
+}
+
+.bestsellerTrack {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: 117px 0 0 -3px;
+  width: max-content;
+}
+
+.bestsellerCard {
+  width: 468px;
+}
+
+.carouselButton {
+  position: absolute;
+  top: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 32px;
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.carouselButton[data-side="prev"] {
+  left: 35px;
+}
+
+.carouselButton[data-side="next"] {
+  left: 1616px;
+}
+
+/* ---------- Service ---------- */
+.service {
+  height: 903px;
+  padding-top: 94.5px;
+}
+
+.serviceRow {
+  display: flex;
+  gap: 2px;
+  margin: 115.5px 0 0 32px;
+}
+
+.serviceItem {
+  display: block;
+  width: 822px;
+}
+
+.serviceImage {
+  display: block;
+  width: 822px;
+  height: 603px;
+  object-fit: cover;
+}
+
+.serviceLabel {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  text-align: center;
+  color: var(--color-black);
+}
+
+.beforeFooter {
+  height: 128px;
+}
