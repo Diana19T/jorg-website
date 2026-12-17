@@ -45,3 +45,43 @@
   line-height: 20px;
   color: var(--color-text-secondary);
 }
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content p {
+  margin: 0 0 12px;
+}
+
+.content h4 {
+  margin: 22px 0 10px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #1d1d1d;
+}
+
+.content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.content ul + p {
+  margin-top: 12px;
+}
+
+.content a {
+  color: #1d1d1d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.content a:hover {
+  opacity: 0.7;
+}
