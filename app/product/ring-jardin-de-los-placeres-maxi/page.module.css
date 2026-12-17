@@ -137,8 +137,7 @@
 .guideRow + .sizeSection {
   margin-top: 13px;
   padding: 17px 7px 17px 14px;
-  border-top: 1px solid #e6e6e6;
-  border-bottom: 1px solid #e6e6e6;
+  border: 1px solid #e6e6e6;
 }
 
 .guideRow + .sizeSection + .buyBlock {
@@ -273,9 +272,9 @@
   color: var(--color-black);
 }
 
+/* light grey hover, so Buy Now never looks like a second primary button */
 .buyNow:hover {
-  background: var(--color-black);
-  color: var(--color-white);
+  background: #f2f2f2;
 }
 
 .linksRow {
@@ -289,7 +288,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  border-bottom: 1px solid transparent;
+  position: relative;
   font-family: var(--font-arial);
   font-weight: 400;
   font-size: 13px;
@@ -298,8 +297,22 @@
   color: var(--color-text-secondary);
 }
 
-.linkWithIcon:hover {
-  border-bottom-color: var(--color-text-secondary);
+/* Underline on hover: same distance and grow-from-left animation as the header links */
+.linkWithIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.linkWithIcon:hover::after {
+  transform: scaleX(1);
 }
 
 /* Product details / Shipping / Payment: no divider lines (Product_Detail_Page design) */
@@ -469,9 +482,8 @@
 
   .guideRow + .sizeSection {
     margin-top: 8px;
-    padding: 14px 0;
-    border-top: 1px solid #e6e6e6;
-    border-bottom: 1px solid #e6e6e6;
+    padding: 14px 12px;
+    border: 1px solid #e6e6e6;
   }
 
   .sizeRow {
@@ -521,7 +533,7 @@
 
   .related {
     padding-top: 31px;
-    padding-bottom: 0;
+    padding-bottom: 75px; /* + the card text box = 82px from the prices to the footer line */
   }
 
   .relatedTitle {
