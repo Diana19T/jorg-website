@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { ChevronRightSmallIcon } from "@/components/icons/Icon";
 import { cart } from "@/components/cart/cartStore";
 import { ROUTES } from "@/components/routes";
+import { SizeGuide } from "./SizeGuide";
 import styles from "./page.module.css";
 
 const SIZES = ["14", "15", "16", "17", "18"];
@@ -17,6 +18,8 @@ export function SizePurchase({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState<string | null>(null);
   const [warn, setWarn] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const closeGuide = useCallback(() => setGuideOpen(false), []);
 
   const choose = (s: string) => {
     setSize(s);
@@ -44,6 +47,13 @@ export function SizePurchase({ children }: { children?: ReactNode }) {
 
   return (
     <>
+      <div className={styles.guideRow}>
+        <span>Find your size</span>
+        <button type="button" className={styles.guideLink} onClick={() => setGuideOpen(true)}>
+          Size guide
+        </button>
+      </div>
+
       <div className={styles.sizeSection}>
         <button
           type="button"
@@ -95,6 +105,8 @@ export function SizePurchase({ children }: { children?: ReactNode }) {
         </div>
         {children}
       </div>
+
+      <SizeGuide open={guideOpen} onClose={closeGuide} size={size} onSelect={choose} />
     </>
   );
 }

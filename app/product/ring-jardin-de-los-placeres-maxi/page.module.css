@@ -106,6 +106,36 @@
   display: block;
 }
 
+/* "Find your size / Size guide" line right above the size picker */
+.guideRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 26px;
+  font-family: var(--font-arial);
+  font-size: 14px;
+  line-height: 16px;
+  color: #1d1d1d;
+}
+
+.guideLink {
+  padding: 0 0 3px;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.guideLink:hover {
+  opacity: 0.7;
+}
+
+.guideRow + .sizeSection {
+  margin-top: 16px;
+}
+
 /* Size section between two dividers: the lines sit 18px above / below the row */
 .sizeSection {
   margin-top: 26px;
@@ -411,11 +441,20 @@
     color: #58544e;
   }
 
+  .guideRow {
+    margin-top: 45px;
+  }
+
   /* no dividers around the size row on mobile */
-  .sizeSection {
+  .sizeSection,
+  .guideRow + .sizeSection {
     margin-top: 45px;
     padding: 0;
     border: none;
+  }
+
+  .guideRow + .sizeSection {
+    margin-top: 22px;
   }
 
   .sizeRow {
