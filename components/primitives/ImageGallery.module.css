@@ -57,30 +57,79 @@
   background: var(--color-black);
 }
 
-/* Mobile: full-width photos stacked, dots stay pinned near the bottom of the screen. */
+.track {
+  display: contents;
+}
+
+.arrow {
+  display: none;
+}
+
+/* Mobile (Product_Detail_Page_mobile): 430x490 slider, arrows on the photo, dots centred below */
 @media (max-width: 767px) {
   .gallery {
     width: 100%;
   }
 
+  .track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
   .slide {
+    flex: 0 0 100%;
     height: auto;
-    aspect-ratio: 430 / 470;
+    aspect-ratio: 430 / 490;
+    scroll-snap-align: start;
+  }
+
+  .arrow {
+    position: absolute;
+    top: calc((100% - 33px) / 2 - 20px);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .arrow[data-side="prev"] {
+    left: 11px;
+  }
+
+  .arrow[data-side="next"] {
+    right: 9px;
+  }
+
+  .gallery {
+    padding-bottom: 33px; /* 24px gap + 9px dots */
+  }
+
+  .dotsTrack {
+    inset: auto 0 0;
   }
 
   .dots {
-    top: min(440px, calc(100dvh - 70px));
-    left: 16px;
-    margin: 400px 0 0 16px;
-    gap: 4px;
-  }
-
-  .dot,
-  .dots {
-    width: 10px;
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1px;
+    width: auto;
+    margin: 0;
   }
 
   .dot {
-    height: 10px;
+    width: 9px;
+    height: 9px;
   }
 }

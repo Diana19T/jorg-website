@@ -30,3 +30,35 @@ export const highJewelryColumn = {
   title: "High Jewelry", // 25:1111
   items: [{ label: "Exceptional Pieces", href: ROUTES.product }, { label: "High Jewelry Sets", href: ROUTES.product }, { label: "Diamond Creations", href: ROUTES.product }, { label: "One of a Kind", href: ROUTES.product }, { label: "Private Viewing", href: ROUTES.product }],
 };
+
+// Image order within every panel verified pixel-for-pixel against the
+// "Property 1=open, …" mega-menu design exports.
+export const categoryImages = [
+  "/images/mega-menu/categories/category-1.png",
+  "/images/mega-menu/categories/category-3.png",
+  "/images/mega-menu/categories/category-2.png",
+  "/images/mega-menu/categories/category-4.png",
+];
+
+// Row 1 then row 2, left to right
+export const collectionsGridImages = [
+  "/images/mega-menu/collections/grid-2.png",
+  "/images/mega-menu/collections/grid-5.png",
+  "/images/mega-menu/collections/grid-6.png",
+  "/images/mega-menu/collections/grid-4.png",
+  "/images/mega-menu/collections/grid-1.png",
+  "/images/mega-menu/collections/grid-3.png",
+];
+
+export const giftImages = [
+  "/images/mega-menu/gift/gift-2.png",
+  "/images/mega-menu/gift/gift-1.png",
+  "/images/mega-menu/gift/gift-3.png",
+];
+
+// left (x181), Frame 152 (x762), Frame 153 (x1184)
+export const highJewelryImages = [
+  "/images/mega-menu/high-jewelry/image-3.png",
+  "/images/mega-menu/high-jewelry/image-2.png",
+  "/images/mega-menu/high-jewelry/image-1.png",
+];

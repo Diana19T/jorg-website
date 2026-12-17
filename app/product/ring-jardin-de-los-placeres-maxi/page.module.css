@@ -350,11 +350,24 @@
   cursor: default;
 }
 
-/* ---------- Mobile (no dedicated design: gallery on top, details stacked below) ---------- */
+/* ---------- Mobile (Product_Detail_Page_mobile) ---------- */
 @media (max-width: 767px) {
   .page {
     width: 100%;
     overflow-x: clip;
+  }
+
+  .page .crumbs > * {
+    padding: 17px 11px 19px;
+  }
+
+  .crumbs ol {
+    font-size: 11px;
+  }
+
+  .crumbs ol,
+  .crumbs li {
+    gap: 9px;
   }
 
   .mainRow {
@@ -366,30 +379,47 @@
   .infoPanel {
     position: static;
     width: auto;
-    padding: 28px 16px 40px;
-    gap: 24px;
+    gap: 0;
+    padding: 26px 16px 0;
   }
 
   .titleBlock {
-    gap: 14px;
+    gap: 9.6px;
   }
 
   .title {
-    font-size: 18px;
-    line-height: 22px;
+    font-size: 20px;
+    line-height: 20px;
+    letter-spacing: 0;
   }
 
   .price {
-    font-size: 15px;
+    font-size: 16px;
+    line-height: 18px;
   }
 
   .detailsBlock {
     width: auto;
+    margin-top: 29px;
   }
 
-  .swatch {
-    width: 56px;
-    height: 56px;
+  .materialBlock {
+    gap: 8px;
+  }
+
+  .materialLabel {
+    color: #58544e;
+  }
+
+  /* no dividers around the size row on mobile */
+  .sizeSection {
+    margin-top: 45px;
+    padding: 0;
+    border: none;
+  }
+
+  .sizeRow {
+    font-size: 14px;
   }
 
   .sizePicker {
@@ -400,48 +430,94 @@
     width: 48px;
   }
 
-  .addToBag,
-  .buyNow {
-    height: 48px;
-    font-size: 13px;
+  .buyBlock {
+    gap: 19px;
+    margin-top: 31px;
+    margin-bottom: 15px;
   }
 
-  .linksRow {
-    height: auto;
+  .buttonStack {
     gap: 12px;
   }
 
+  .addToBag,
+  .buyNow {
+    height: 50px;
+    font-size: 14px;
+  }
+
+  .linksRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    height: auto;
+  }
+
   .linkWithIcon {
-    gap: 8px;
-    font-size: 12px;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .accordionWrap > * > * {
+    border: none !important;
+  }
+
+  .accordionWrap button {
+    height: 54.5px;
   }
 
   .related {
-    padding-top: 48px;
-    padding-bottom: 64px;
+    padding-top: 31px;
+    padding-bottom: 0;
   }
 
   .relatedTitle {
+    font-weight: 400;
     font-size: 18px;
     line-height: 24px;
+    letter-spacing: 0.3px;
   }
 
   .relatedSeeAll {
-    margin-top: 6px;
-    font-size: 12px;
+    margin-top: 8px;
+    padding-bottom: 1.5px;
+    border-bottom: 2px solid var(--color-black);
+    font-size: 11px;
+    line-height: 13px;
+    letter-spacing: 0.6px;
   }
 
   .relatedGridWrap {
-    margin-top: 28px;
+    margin-top: 18px;
     margin-left: 0;
   }
 
   .relatedTrack {
-    gap: 3px;
+    gap: 10px;
   }
 
   .relatedSlide {
-    flex: 0 0 calc((100% - 3px) / 2);
+    flex: 0 0 calc((100% - 20px) / 2.4);
+  }
+
+  .relatedSlide img {
+    aspect-ratio: 171 / 200 !important;
+  }
+
+  .relatedSlide p {
+    left: 4px !important;
+  }
+
+  .relatedSlide p:first-child {
+    top: 6.8px !important;
+  }
+
+  .relatedSlide p:last-child {
+    top: 23px !important;
+  }
+
+  .relatedSlide a > div {
+    height: 44px !important;
   }
 
   .carouselButton {
