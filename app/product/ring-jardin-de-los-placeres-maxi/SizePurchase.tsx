@@ -2,6 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import { ChevronRightSmallIcon } from "@/components/icons/Icon";
+import { cart } from "@/components/cart/cartStore";
+import { ROUTES } from "@/components/routes";
 import styles from "./page.module.css";
 
 const SIZES = ["14", "15", "16", "17", "18"];
@@ -27,38 +29,55 @@ export function SizePurchase({ children }: { children?: ReactNode }) {
       setOpen(true);
       return;
     }
+    cart.add({
+      id: `ring-jardin-de-los-placeres-maxi/${size}`,
+      name: "Ring Jardin de los Placeres Maxi",
+      size,
+      price: 19430,
+      currency: "€",
+      imageSrc:
+        "/images/product/ring-jardin-de-los-placeres-maxi/gallery-1.png",
+      href: ROUTES.product,
+    });
     window.dispatchEvent(new Event("jorg:open-cart"));
   };
 
   return (
     <>
-      <button
-        type="button"
-        className={styles.sizeRow}
-        aria-expanded={open}
-        aria-controls="size-picker"
-        onClick={() => setOpen((o) => !o)}
-      >
-        <span>{size ? `Size ${size}` : "Find your size"}</span>
-        <ChevronRightSmallIcon className={styles.sizeIcon} data-open={open} />
-      </button>
+      <div className={styles.sizeSection}>
+        <button
+          type="button"
+          className={styles.sizeRow}
+          aria-expanded={open}
+          aria-controls="size-picker"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span>{size ? `Size ${size}` : "Find your size"}</span>
+          <ChevronRightSmallIcon className={styles.sizeIcon} data-open={open} />
+        </button>
 
-      {open && (
-        <div id="size-picker" className={styles.sizePicker} role="radiogroup" aria-label="Size">
-          {SIZES.map((s) => (
-            <button
-              key={s}
-              type="button"
-              role="radio"
-              aria-checked={size === s}
-              className={styles.sizeOption}
-              onClick={() => choose(s)}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
+        {open && (
+          <div
+            id="size-picker"
+            className={styles.sizePicker}
+            role="radiogroup"
+            aria-label="Size"
+          >
+            {SIZES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={size === s}
+                className={styles.sizeOption}
+                onClick={() => choose(s)}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
       <div className={styles.buyBlock}>
         {warn && (

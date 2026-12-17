@@ -5,6 +5,11 @@
 }
 
 .row {
+  border-bottom: 1px solid #eee9e2;
+}
+
+.row[data-first="true"] {
+  border-top: 1px solid #eee9e2;
 }
 
 .header {

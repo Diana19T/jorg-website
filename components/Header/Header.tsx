@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SearchIcon, BagIcon, UserIcon } from "@/components/icons/Icon";
 import { MegaMenu, type MegaMenuKey } from "./MegaMenu";
 import { CartDrawer } from "@/components/CartDrawer/CartDrawer";
+import { cartCount, useCart } from "@/components/cart/cartStore";
 import { ROUTES } from "@/components/routes";
 import styles from "./Header.module.css";
 
@@ -31,6 +32,7 @@ const navItems: NavItem[] = [
 export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
   const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const bagCount = cartCount(useCart());
 
   // "Add to Bag" on the product page opens the bag drawer via this event.
   useEffect(() => {
@@ -67,8 +69,14 @@ export function Header({ bottomRule = false }: { bottomRule?: boolean } = {}) {
           <button type="button" aria-label="Search">
             <SearchIcon alt="" />
           </button>
-          <button type="button" aria-label="Bag" onClick={() => setCartOpen(true)}>
+          <button
+            type="button"
+            className={styles.bagButton}
+            aria-label={bagCount ? `Bag, ${bagCount} items` : "Bag"}
+            onClick={() => setCartOpen(true)}
+          >
             <BagIcon alt="" />
+            {bagCount > 0 && <span className={styles.bagCount}>{bagCount > 99 ? "99+" : bagCount}</span>}
           </button>
           <button type="button" aria-label="Account">
             <UserIcon alt="" />

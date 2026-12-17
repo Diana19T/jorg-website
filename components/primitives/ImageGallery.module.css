@@ -1,4 +1,5 @@
 .gallery {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 995px;
@@ -19,17 +20,32 @@
   object-fit: cover;
 }
 
-/* Slide indicator: three 12px dots (two outlined, one filled), left 32px / top 765px. */
-.dots {
+/*
+ * Slide indicator (Component 44): three 12px dots at left 32px / top 765px of the first photo.
+ * The track spans the whole gallery so the dots stay fixed on screen while it scrolls
+ * (never lower than 90px above the bottom of the window), then leave with the last photo.
+ */
+.dotsTrack {
   position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dots {
+  position: sticky;
+  top: min(910px, calc(100vh - 90px));
   left: 32px;
-  top: 765px;
+  margin: 765px 0 0 32px;
+  width: 12px;
   display: flex;
   flex-direction: column;
   gap: 3px;
+  pointer-events: auto;
 }
 
 .dot {
+  padding: 0;
+  cursor: pointer;
   width: 12px;
   height: 12px;
   border-radius: 50%;

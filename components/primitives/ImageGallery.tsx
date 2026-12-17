@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import styles from "./ImageGallery.module.css";
 
 export type GalleryImage = {
@@ -11,27 +14,61 @@ type ImageGalleryProps = {
 };
 
 /**
- * Vertically stacked full-bleed gallery, matching Figma node 1:2092 (Frame 60).
- * Each image sits in a 976px-tall clipped container; the source photo is taller
- * than its container and anchored via object-fit, exactly as Figma's own
- * oversized image + overflow-clip pattern does.
+ * Vertically stacked full-bleed gallery. The slide indicator (Component 44) stays fixed
+ * on screen while the gallery scrolls; the dot of the photo in view is filled.
  */
 export function ImageGallery({ images }: ImageGalleryProps) {
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    // The active photo is the one crossing the middle of the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    slideRefs.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, [images.length]);
+
+  const goTo = (i: number) => slideRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   return (
     <div className={styles.gallery}>
       {images.map((image, i) => (
-        <div key={image.src} className={styles.slide} style={{ background: image.background }}>
+        <div
+          key={image.src}
+          ref={(el) => {
+            slideRefs.current[i] = el;
+          }}
+          data-index={i}
+          className={styles.slide}
+          style={{ background: image.background }}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image.src} alt={image.alt} className={styles.image} />
-          {i === 0 && (
-            <div className={styles.dots} aria-hidden="true">
-              {images.map((_, d) => (
-                <span key={d} className={styles.dot} data-active={d === images.length - 1} />
-              ))}
-            </div>
-          )}
         </div>
       ))}
+
+      <div className={styles.dotsTrack}>
+        <div className={styles.dots}>
+          {images.map((image, d) => (
+            <button
+              key={d}
+              type="button"
+              className={styles.dot}
+              data-active={d === active}
+              aria-label={`Show photo ${d + 1}`}
+              aria-current={d === active ? "true" : undefined}
+              onClick={() => goTo(d)}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
