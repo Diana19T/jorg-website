@@ -7,6 +7,7 @@ import type { Product } from "@/components/primitives/ProductCard";
 import { CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
 import { ROUTES } from "@/components/routes";
 import { SizePurchase } from "./SizePurchase";
+import { MaterialPicker } from "./MaterialPicker";
 import { RelatedCarousel } from "./RelatedCarousel";
 import { payment, productDetails, shippingAndReturns } from "./productInfo";
 import styles from "./page.module.css";
@@ -19,9 +20,9 @@ const galleryImages = [
   { src: `${GALLERY_BASE}/gallery-3.png`, alt: "Ring Jardin de los Placeres Maxi, view 3", background: "#dedede" },
 ];
 
-const swatches = [
-  { src: `${GALLERY_BASE}/swatch-1.png`, alt: "8KT yellow gold", active: true },
-  { src: `${GALLERY_BASE}/swatch-2.png`, alt: "8KT white gold", active: false },
+const materials = [
+  { src: `${GALLERY_BASE}/swatch-1.png`, label: "8KT white gold" },
+  { src: `${GALLERY_BASE}/swatch-2.png`, label: "8KT yellow gold" },
 ];
 
 const accordionItems = [
@@ -65,23 +66,7 @@ export default function ProductDetailPage() {
           </div>
 
           <div className={styles.detailsBlock}>
-            <div className={styles.materialBlock}>
-              <p className={styles.materialLabel}>8KT yellow gold</p>
-              <div className={styles.swatchRow}>
-                {swatches.map((swatch) => (
-                  <button
-                    key={swatch.alt}
-                    type="button"
-                    className={styles.swatch}
-                    data-active={swatch.active}
-                    aria-label={swatch.alt}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={swatch.src} alt={swatch.alt} width={68} height={68} />
-                  </button>
-                ))}
-              </div>
-            </div>
+            <MaterialPicker materials={materials} />
 
             <SizePurchase>
               <div className={styles.linksRow}>

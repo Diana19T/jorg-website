@@ -172,7 +172,7 @@
   }
 
   .exploreMoreWrap {
-    padding: 23px 16px 36px;
+    padding: 23px 16px 82px; /* 82px above the footer */
   }
 
   .exploreMore {
