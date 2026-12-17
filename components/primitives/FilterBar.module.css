@@ -39,14 +39,70 @@
   line-height: 18px;
   letter-spacing: 0px;
   color: #58534d;
-  border-bottom: 1px solid transparent;
   white-space: nowrap;
+  position: relative;
 }
 
-.chip[data-active="true"] {
+/* Label = hidden bold copy (reserves the bold width, so chips never shift) + the visible letters on top */
+.label {
+  display: grid;
+  justify-items: start;
+}
+
+.sizer,
+.letters {
+  grid-area: 1 / 1;
+}
+
+.sizer {
+  visibility: hidden;
+  font-weight: 700;
+}
+
+/* Each letter switches weight and colour on its own delay (--d): a sweep from one side to the other */
+.letter {
+  white-space: pre;
+  transition: font-weight 0s linear var(--d, 0ms), color 0s linear var(--d, 0ms);
+}
+
+.chip[data-active="true"] .letter {
   font-weight: 700;
   color: var(--color-black);
-  border-bottom-color: var(--color-black);
+}
+
+/* Underline: grows / shrinks like the header link line (scaleX, 0.2s ease) */
+.chip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-black);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.chip[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Moving right: new line comes in from the left, the old one leaves to the right; moving left: mirrored */
+.bar[data-dir="right"] .chip[data-active="true"]::after,
+.bar[data-dir="left"] .chip[data-active="false"]::after {
+  transform-origin: left;
+}
+
+.bar[data-dir="left"] .chip[data-active="true"]::after,
+.bar[data-dir="right"] .chip[data-active="false"]::after {
+  transform-origin: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .chip::after {
+    transition: none;
+  }
 }
 
 .right {
@@ -122,7 +178,9 @@
     line-height: 13px;
   }
 
-  .chip[data-active="true"] {
+  /* mobile design: the active chip stays regular, only the line marks it */
+  .sizer,
+  .chip[data-active="true"] .letter {
     font-weight: 400;
   }
 
