@@ -6,4 +6,5 @@ export const ROUTES = {
   category: "/category/wedding-rings",
   collection: "/collection/bambu",
   product: "/product/ring-jardin-de-los-placeres-maxi",
+  checkout: "/checkout",
 } as const;
