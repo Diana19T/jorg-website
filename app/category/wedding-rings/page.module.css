@@ -20,6 +20,24 @@
   padding: 0;
 }
 
+/* cards fade up when the chip changes (the wrapper is re-keyed by the chip) */
+.switchIn {
+  animation: switchIn 0.45s ease;
+}
+
+@keyframes switchIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switchIn {
+    animation: none;
+  }
+}
+
 .exploreMoreWrap {
   display: flex;
   justify-content: center;
