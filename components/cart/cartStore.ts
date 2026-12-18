@@ -84,6 +84,9 @@ export const cart = {
   remove(id: string) {
     set(items.filter((i) => i.id !== id));
   },
+  clear() {
+    set(EMPTY);
+  },
 };
 
 export const cartCount = (list: CartItem[]) => list.reduce((n, i) => n + i.quantity, 0);

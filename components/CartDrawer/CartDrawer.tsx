@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { cart, cartCount, clampQty, formatMoney, useCart, type CartItem } from "@/components/cart/cartStore";
 import { useSlideIn } from "@/components/primitives/useSlideIn";
+import { ROUTES } from "@/components/routes";
 import styles from "./CartDrawer.module.css";
 
 type CartDrawerProps = {
@@ -116,9 +117,9 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               <hr className={styles.footerDivider} />
               <p className={styles.subtotalLabel}>Subtotal</p>
               <p className={styles.subtotalValue}>{formatMoney(subtotal, currency)}</p>
-              <button type="button" className={styles.checkout}>
+              <a href={ROUTES.checkout} className={styles.checkout}>
                 Checkout
-              </button>
+              </a>
               <button type="button" className={styles.viewBag} onClick={onClose}>
                 Continue shopping
               </button>
