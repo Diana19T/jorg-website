@@ -273,7 +273,7 @@
 
   .chip {
     height: auto;
-    padding: 15px 0 3px;
+    padding: 4px 0; /* text centred between the two lines (17px above and below) */
     font-size: 13px;
     line-height: 13px;
   }
