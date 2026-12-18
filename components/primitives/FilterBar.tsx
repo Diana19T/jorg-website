@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { FilterPanel } from "./FilterPanel";
 import { SORT_OPTIONS, setSortOrder, useSortOrder } from "./sortStore";
+import { setActiveChip, useActiveChip } from "./chipStore";
 import styles from "./FilterBar.module.css";
 
 type FilterBarProps = {
   chips?: string[]; // New Arrivals has no chip row at all — Wedding Rings does
   defaultActive?: string;
   productCount: number;
+  /** Product count per chip; the number next to the sort icon follows the chosen chip. */
+  counts?: Record<string, number>;
   buttonLetterSpacing?: number;
 };
 
@@ -95,8 +98,9 @@ function SortMenu() {
   );
 }
 
-export function FilterBar({ chips = [], defaultActive, productCount, buttonLetterSpacing = 0.84 }: FilterBarProps) {
-  const [active, setActive] = useState(defaultActive ?? chips[0]);
+export function FilterBar({ chips = [], defaultActive, productCount, counts, buttonLetterSpacing = 0.84 }: FilterBarProps) {
+  const active = useActiveChip(defaultActive ?? chips[0] ?? "");
+  const count = counts?.[active] ?? productCount;
   const [filtersOpen, setFiltersOpen] = useState(false);
   // Which way the selection moved: the new line slides in from that side, the old one slides out the other.
   const [dir, setDir] = useState<"left" | "right">("right");
@@ -104,7 +108,7 @@ export function FilterBar({ chips = [], defaultActive, productCount, buttonLette
   const select = (chip: string) => {
     if (chip === active) return;
     setDir(chips.indexOf(chip) > chips.indexOf(active) ? "right" : "left");
-    setActive(chip);
+    setActiveChip(chip);
   };
 
   return (
@@ -129,7 +133,9 @@ export function FilterBar({ chips = [], defaultActive, productCount, buttonLette
       )}
 
       <div className={styles.right}>
-        <span className={styles.count}>{productCount} products</span>
+        <span key={count} className={styles.count} aria-live="polite">
+          {count} products
+        </span>
         <div className={styles.controls}>
           <SortMenu />
           <button
@@ -144,7 +150,7 @@ export function FilterBar({ chips = [], defaultActive, productCount, buttonLette
         </div>
       </div>
 
-      <FilterPanel open={filtersOpen} onClose={() => setFiltersOpen(false)} productCount={productCount} />
+      <FilterPanel open={filtersOpen} onClose={() => setFiltersOpen(false)} productCount={count} />
     </div>
   );
 }

@@ -197,7 +197,9 @@
   background: #d92a1c;
 }
 
+/* the number fades in whenever it changes (span is re-keyed by the count) */
 .count {
+  animation: countIn 0.35s ease;
   font-family: var(--font-arial);
   font-weight: 400;
   font-size: 14px;
@@ -228,6 +230,19 @@
 .filterButton:hover {
   background: #161513;
   color: var(--color-white);
+}
+
+@keyframes countIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count {
+    animation: none;
+  }
 }
 
 /* ---------- Mobile ---------- */
