@@ -21,7 +21,7 @@ const inter = Inter({
 // PDP "Find your size / Size guide" line (Product_Detail_Page design) is set in Poppins Regular.
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["300", "400", "500"], // 300 / 500: filter panel and sort menu
   variable: "--font-poppins",
   display: "swap",
 });

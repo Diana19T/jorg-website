@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   align-self: flex-start;
-  gap: 25px;
+  gap: 22px;
   margin: 0;
   padding: 0;
 }
@@ -105,11 +105,96 @@
   }
 }
 
+/* Category design: "84 products" · sort icon (48px) · Filters button (32px) */
 .right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 48px;
   margin-left: auto;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ---------- sort menu ---------- */
+
+.sort {
+  position: relative;
+  display: flex;
+}
+
+.sortButton {
+  display: flex;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sortButton svg {
+  display: block;
+}
+
+/* square corners, thin border; drops down under the icon, right edge 7px past it */
+.sortMenu {
+  position: absolute;
+  top: calc(100% + 11px);
+  right: -7px;
+  z-index: 20;
+  width: 192px;
+  margin: 0;
+  padding: 12px 0 10px;
+  list-style: none;
+  background: var(--color-white);
+  border: 1px solid #ececec;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.sortMenu[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sortOption {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 31px;
+  text-align: left;
+  font-family: var(--font-poppins);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 32px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1d1d1d;
+  cursor: pointer;
+}
+
+.sortOption:hover {
+  color: #000;
+  background: #fafafa;
+}
+
+/* red dot before the chosen order */
+.sortOption[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #d92a1c;
 }
 
 .count {
@@ -125,7 +210,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 159px;
+  width: 147px;
   height: 38px;
   padding: 0;
   border: 1px solid #161513;
@@ -199,6 +284,18 @@
   .count {
     font-size: 12px;
     line-height: 12px;
+  }
+
+  .right {
+    gap: 16px;
+  }
+
+  .controls {
+    gap: 20px;
+  }
+
+  .sortMenu {
+    right: -4px;
   }
 
   .filterButton {
