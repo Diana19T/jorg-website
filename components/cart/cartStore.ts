@@ -84,6 +84,10 @@ export const cart = {
   remove(id: string) {
     set(items.filter((i) => i.id !== id));
   },
+  has(id: string) {
+    load();
+    return items.some((i) => i.id === id);
+  },
   clear() {
     set(EMPTY);
   },

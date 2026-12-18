@@ -11,38 +11,49 @@ const SIZES = ["14", "15", "16", "17", "18"];
 
 /**
  * "Find your size" spoiler with the size picker (Component 20: default / hover / active),
- * plus the Add to Bag / Buy Now buttons. Adding to the bag without a size shows a warning
- * and opens the size picker.
+ * plus the Add to Bag / Buy Now buttons. Both need a size: without one they show a warning
+ * and open the size picker. Buy Now puts the ring in the bag and goes straight to checkout.
  */
 export function SizePurchase({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState<string | null>(null);
-  const [warn, setWarn] = useState(false);
+  // which button asked for a size: the warning wording follows it
+  const [warn, setWarn] = useState<"bag" | "buy" | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
   const closeGuide = useCallback(() => setGuideOpen(false), []);
 
   const choose = (s: string) => {
     setSize(s);
-    setWarn(false);
+    setWarn(null);
+  };
+
+  const item = (s: string) => ({
+    id: `ring-jardin-de-los-placeres-maxi/${s}`,
+    name: "Ring Jardin de los Placeres Maxi",
+    size: s,
+    price: 19430,
+    currency: "€",
+    imageSrc: "/images/product/ring-jardin-de-los-placeres-maxi/gallery-1.png",
+    href: ROUTES.product,
+  });
+
+  const needSize = (from: "bag" | "buy") => {
+    setWarn(from);
+    setOpen(true);
   };
 
   const addToBag = () => {
-    if (!size) {
-      setWarn(true);
-      setOpen(true);
-      return;
-    }
-    cart.add({
-      id: `ring-jardin-de-los-placeres-maxi/${size}`,
-      name: "Ring Jardin de los Placeres Maxi",
-      size,
-      price: 19430,
-      currency: "€",
-      imageSrc:
-        "/images/product/ring-jardin-de-los-placeres-maxi/gallery-1.png",
-      href: ROUTES.product,
-    });
+    if (!size) return needSize("bag");
+    cart.add(item(size));
     window.dispatchEvent(new Event("jorg:open-cart"));
+  };
+
+  const buyNow = () => {
+    if (!size) return needSize("buy");
+    const it = item(size);
+    // already in the bag: go to checkout without adding a second one
+    if (!cart.has(it.id)) cart.add(it);
+    window.location.href = ROUTES.checkout;
   };
 
   return (
@@ -92,14 +103,14 @@ export function SizePurchase({ children }: { children?: ReactNode }) {
       <div className={styles.buyBlock}>
         {warn && (
           <p className={styles.sizeWarning} role="alert">
-            Please select your size before adding to bag
+            {warn === "buy" ? "Please select your size before buying" : "Please select your size before adding to bag"}
           </p>
         )}
         <div className={styles.buttonStack}>
           <button type="button" className={styles.addToBag} onClick={addToBag}>
             Add to Bag
           </button>
-          <button type="button" className={styles.buyNow}>
+          <button type="button" className={styles.buyNow} onClick={buyNow}>
             Buy Now
           </button>
         </div>
