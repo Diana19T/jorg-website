@@ -1,31 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { METALS, setMetal, useMetal } from "./metal";
 import styles from "./page.module.css";
 
-export type Material = { label: string; src: string };
-
-/** Metal swatches: clicking one moves the black outline to it and updates the label above. */
-export function MaterialPicker({ materials }: { materials: Material[] }) {
-  const [active, setActive] = useState(0);
+/** Metal swatches: the chosen one gets the black outline, the label above and the gallery photos follow it. */
+export function MaterialPicker() {
+  const metal = useMetal();
+  const active = METALS.find((m) => m.metal === metal) ?? METALS[0];
 
   return (
     <div className={styles.materialBlock}>
-      <p className={styles.materialLabel}>{materials[active].label}</p>
+      <p className={styles.materialLabel}>{active.label}</p>
       <div className={styles.swatchRow} role="radiogroup" aria-label="Metal">
-        {materials.map((m, i) => (
+        {METALS.map((m) => (
           <button
-            key={m.label}
+            key={m.metal}
             type="button"
             role="radio"
-            aria-checked={i === active}
+            aria-checked={m.metal === metal}
             className={styles.swatch}
-            data-active={i === active}
+            data-active={m.metal === metal}
             aria-label={m.label}
-            onClick={() => setActive(i)}
+            onClick={() => setMetal(m.metal)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m.src} alt="" width={68} height={68} />
+            <img src={m.swatch} alt="" width={68} height={68} />
           </button>
         ))}
       </div>
