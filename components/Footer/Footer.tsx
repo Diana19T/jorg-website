@@ -9,6 +9,11 @@ const footerHrefs: Record<string, string> = { Collections: ROUTES.collection };
 const servicesLinks = ["Appointments", "Packaging", "Delivery & Returns", "FAQ"]; // 60:3272
 const contactLines = ["+34 836 950 35 45", "sales@jorg.com"]; // 60:3287
 const followLinks = ["Instagram", "Pinterest", "YouTube"]; // 60:3295
+const followHrefs: Record<string, string> = {
+  Instagram: "https://www.instagram.com/",
+  Pinterest: "https://www.pinterest.com/",
+  YouTube: "https://www.youtube.com/",
+};
 
 export function Footer() {
   return (
@@ -90,7 +95,9 @@ export function Footer() {
           <ul className={styles.columnList}>
             {followLinks.map((label) => (
               <li key={label}>
-                <a href="#">{label}</a>
+                <a href={followHrefs[label]} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
               </li>
             ))}
           </ul>

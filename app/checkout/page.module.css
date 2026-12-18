@@ -165,6 +165,7 @@
   height: 22px;
   margin: 0;
   border: 1.5px solid #1d1d1d;
+  border-radius: 0; /* square corners on every browser (iOS rounds them by default) */
   background: transparent;
   cursor: pointer;
   display: grid;
@@ -357,9 +358,11 @@
   background: #000;
 }
 
+/* grey and inactive until both "I agree to data processing" boxes are ticked */
 .payButton:disabled {
-  opacity: 0.4;
-  cursor: default;
+  background: #c9c8c8;
+  color: #f4f4f4;
+  cursor: not-allowed;
 }
 
 /* ---------- order summary ---------- */

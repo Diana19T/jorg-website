@@ -150,6 +150,7 @@
   height: 18px;
   margin: 0;
   border: 1.2px solid #131313;
+  border-radius: 0;
   background: var(--color-white);
   cursor: pointer;
   transition: background 0.15s ease;
@@ -311,6 +312,19 @@
 .apply {
   background: #1d1d1d;
   color: #f4f0f0;
+}
+
+/* the number fades in whenever the filters change it */
+.applyCount {
+  display: inline-block;
+  animation: countIn 0.3s ease;
+}
+
+@keyframes countIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
 }
 
 /* phones: full width, tablets: 512px */

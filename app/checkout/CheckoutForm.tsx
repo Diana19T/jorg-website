@@ -53,6 +53,10 @@ export function CheckoutForm() {
   const [expiry, setExpiry] = useState("");
   const [cvv, setCvv] = useState("");
   const [placed, setPlaced] = useState(false);
+  // "I agree to data processing" under shipping and under payment: both unlock the pay button
+  const [agreeShipping, setAgreeShipping] = useState(false);
+  const [agreePayment, setAgreePayment] = useState(false);
+  const canPay = items.length > 0 && agreeShipping && agreePayment;
 
   const currency = items[0]?.currency ?? "$";
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
@@ -107,7 +111,14 @@ export function CheckoutForm() {
           <Field label="Address" name="address" autoComplete="street-address" required />
           <Field label="Zip / Postal code" name="zip" autoComplete="postal-code" required />
         </div>
-        <Check label="I agree to data processing" name="consentShipping" className={styles.consent} required />
+        <Check
+          label="I agree to data processing"
+          name="consentShipping"
+          className={styles.consent}
+          checked={agreeShipping}
+          onChange={(e) => setAgreeShipping(e.target.checked)}
+          required
+        />
 
         <h2 className={styles.h1Section}>Delivery</h2>
         <div className={styles.options} role="radiogroup" aria-label="Delivery">
@@ -224,9 +235,16 @@ export function CheckoutForm() {
           </label>
         </div>
 
-        <Check label="I agree to data processing" name="consentPayment" className={styles.consentPay} required />
+        <Check
+          label="I agree to data processing"
+          name="consentPayment"
+          className={styles.consentPay}
+          checked={agreePayment}
+          onChange={(e) => setAgreePayment(e.target.checked)}
+          required
+        />
 
-        <button type="submit" className={styles.payButton} disabled={items.length === 0}>
+        <button type="submit" className={styles.payButton} disabled={!canPay}>
           Pay and place order
         </button>
       </div>

@@ -62,14 +62,36 @@ const GROUPS: Group[] = [
 
 const fmt = (n: number) => `€${n.toLocaleString("en-US")}`;
 
+/** Share of products left after one filter (0.5–0.8), fixed per option so the numbers stay the same. */
+function keepShare(key: string) {
+  let h = 0;
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return 0.5 + (h % 31) / 100;
+}
+
+/**
+ * Share of products still shown for the chosen filters. Every extra filter narrows the list,
+ * so the count only goes down as more are ticked.
+ */
+export function filterShare(checked: Iterable<string>, customPrice: boolean) {
+  let share = customPrice ? 0.55 : 1;
+  for (const key of checked) share *= keepShare(key);
+  return share;
+}
+
+export const filteredCount = (base: number, share: number) => (share >= 1 ? base : Math.max(1, Math.round(base * share)));
+
 type FilterPanelProps = {
   open: boolean;
   onClose: () => void;
+  /** products before filtering (the chosen chip's count) */
   productCount: number;
+  /** reports the share of products left, see filterShare */
+  onShareChange?: (share: number) => void;
 };
 
 /** "Filters" panel: slides in from the right over a dimmed page, like the size guide (512px wide). */
-export function FilterPanel({ open, onClose, productCount }: FilterPanelProps) {
+export function FilterPanel({ open, onClose, productCount, onShareChange }: FilterPanelProps) {
   const { mounted, shown } = useSlideIn(open);
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
@@ -77,6 +99,11 @@ export function FilterPanel({ open, onClose, productCount }: FilterPanelProps) {
   const [priceFrom, setPriceFrom] = useState("");
   const [priceTo, setPriceTo] = useState("");
   const [customPrice, setCustomPrice] = useState<[number, number] | null>(null);
+
+  const share = filterShare(checked, customPrice !== null);
+  useEffect(() => {
+    onShareChange?.(share);
+  }, [share, onShareChange]);
 
   useEffect(() => {
     if (!open) return;
@@ -255,7 +282,7 @@ export function FilterPanel({ open, onClose, productCount }: FilterPanelProps) {
             Clear all
           </button>
           <button type="button" className={styles.apply} onClick={onClose}>
-            Show {productCount} products
+            Show <span key={filteredCount(productCount, share)} className={styles.applyCount}>{filteredCount(productCount, share)}</span> products
           </button>
         </div>
       </aside>
