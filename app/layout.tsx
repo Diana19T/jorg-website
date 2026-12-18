@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Palanquin_Dark, Inter, Poppins } from "next/font/google";
 import "./globals.css";
+import { CookieBanner } from "@/components/CookieBanner/CookieBanner";
 
 // Figma logo layer (25:1533) uses font family "Palanquin Dark", style Regular, 24px, tracking 2.16px.
 const palanquinDark = Palanquin_Dark({
@@ -48,6 +49,7 @@ export default function RootLayout({
       </head>
       <body className={`${palanquinDark.variable} ${inter.variable} ${poppins.variable}`}>
         {children}
+        <CookieBanner />
       </body>
     </html>
   );

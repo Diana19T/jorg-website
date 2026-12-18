@@ -13,6 +13,8 @@ export type CartItem = {
   href: string;
 };
 
+// The bag lives for the browsing session only: sessionStorage is wiped when the tab / browser
+// is closed, so a visitor who leaves the site comes back to an empty bag.
 const STORAGE_KEY = "jorg-cart";
 const MAX_QTY = 99;
 const EMPTY: CartItem[] = [];
@@ -25,7 +27,13 @@ function load() {
   if (loaded || typeof window === "undefined") return;
   loaded = true;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    // bags saved by earlier versions in localStorage never expired: drop them
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
     if (raw) items = JSON.parse(raw);
   } catch {
     items = EMPTY;
@@ -35,7 +43,7 @@ function load() {
 function set(next: CartItem[]) {
   items = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch {
     /* storage unavailable: keep the cart in memory */
   }
@@ -44,16 +52,8 @@ function set(next: CartItem[]) {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key !== STORAGE_KEY) return;
-    loaded = false;
-    load();
-    listener();
-  };
-  window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
   };
 }
 
