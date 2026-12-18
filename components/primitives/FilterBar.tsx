@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { FilterPanel } from "./FilterPanel";
+import { FilterPanel, filteredCount } from "./FilterPanel";
 import { SORT_OPTIONS, setSortOrder, useSortOrder } from "./sortStore";
 import { setActiveChip, useActiveChip } from "./chipStore";
 import styles from "./FilterBar.module.css";
@@ -100,7 +100,10 @@ function SortMenu() {
 
 export function FilterBar({ chips = [], defaultActive, productCount, counts, buttonLetterSpacing = 0.84 }: FilterBarProps) {
   const active = useActiveChip(defaultActive ?? chips[0] ?? "");
-  const count = counts?.[active] ?? productCount;
+  const baseCount = counts?.[active] ?? productCount;
+  // share of products left after the filters in the side panel (1 = no filters)
+  const [share, setShare] = useState(1);
+  const count = filteredCount(baseCount, share);
   const [filtersOpen, setFiltersOpen] = useState(false);
   // Which way the selection moved: the new line slides in from that side, the old one slides out the other.
   const [dir, setDir] = useState<"left" | "right">("right");
@@ -150,7 +153,12 @@ export function FilterBar({ chips = [], defaultActive, productCount, counts, but
         </div>
       </div>
 
-      <FilterPanel open={filtersOpen} onClose={() => setFiltersOpen(false)} productCount={count} />
+      <FilterPanel
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        productCount={baseCount}
+        onShareChange={setShare}
+      />
     </div>
   );
 }
