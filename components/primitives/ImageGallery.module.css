@@ -18,6 +18,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: imageIn 0.5s ease; /* photos fade in when the set changes (another metal) */
+}
+
+@keyframes imageIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    animation: none;
+  }
 }
 
 /*

@@ -47,7 +47,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
     );
     slideRefs.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
-  }, [images.length]);
+  }, [images]); // a new set of photos (e.g. another metal) means new slides to watch
 
   const goTo = (i: number) => {
     const track = trackRef.current;

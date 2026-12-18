@@ -5,6 +5,7 @@ import { ChevronRightSmallIcon } from "@/components/icons/Icon";
 import { cart } from "@/components/cart/cartStore";
 import { ROUTES } from "@/components/routes";
 import { SizeGuide } from "./SizeGuide";
+import { GALLERY, METALS, useMetal } from "./metal";
 import styles from "./page.module.css";
 
 const SIZES = ["14", "15", "16", "17", "18"];
@@ -27,13 +28,15 @@ export function SizePurchase({ children }: { children?: ReactNode }) {
     setWarn(null);
   };
 
+  const metal = useMetal();
+  // the bag line follows the chosen metal: its own id, name and photo
   const item = (s: string) => ({
-    id: `ring-jardin-de-los-placeres-maxi/${s}`,
-    name: "Ring Jardin de los Placeres Maxi",
+    id: `ring-jardin-de-los-placeres-maxi/${metal}/${s}`,
+    name: `Ring Jardin de los Placeres Maxi, ${METALS.find((m) => m.metal === metal)?.label.replace(/^8KT /, "") ?? ""}`,
     size: s,
     price: 19430,
     currency: "€",
-    imageSrc: "/images/product/ring-jardin-de-los-placeres-maxi/gallery-1.png",
+    imageSrc: GALLERY[metal][0].src,
     href: ROUTES.product,
   });
 

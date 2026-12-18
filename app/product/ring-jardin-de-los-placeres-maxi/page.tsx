@@ -1,29 +1,16 @@
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { Breadcrumb } from "@/components/primitives/Breadcrumb";
-import { ImageGallery } from "@/components/primitives/ImageGallery";
 import { Accordion } from "@/components/primitives/Accordion";
 import type { Product } from "@/components/primitives/ProductCard";
 import { CalendarIcon, MapMarkerIcon } from "@/components/icons/Icon";
 import { ROUTES } from "@/components/routes";
 import { SizePurchase } from "./SizePurchase";
 import { MaterialPicker } from "./MaterialPicker";
+import { ProductGallery } from "./ProductGallery";
 import { RelatedCarousel } from "./RelatedCarousel";
 import { payment, productDetails, shippingAndReturns } from "./productInfo";
 import styles from "./page.module.css";
-
-const GALLERY_BASE = "/images/product/ring-jardin-de-los-placeres-maxi";
-
-const galleryImages = [
-  { src: `${GALLERY_BASE}/gallery-1.png`, alt: "Ring Jardin de los Placeres Maxi, view 1", background: "#e9e9e9" },
-  { src: `${GALLERY_BASE}/gallery-2.png`, alt: "Ring Jardin de los Placeres Maxi, view 2", background: "#dedede" },
-  { src: `${GALLERY_BASE}/gallery-3.png`, alt: "Ring Jardin de los Placeres Maxi, view 3", background: "#dedede" },
-];
-
-const materials = [
-  { src: `${GALLERY_BASE}/swatch-1.png`, label: "8KT white gold" },
-  { src: `${GALLERY_BASE}/swatch-2.png`, label: "8KT yellow gold" },
-];
 
 const accordionItems = [
   { label: "Product details", content: productDetails },
@@ -55,7 +42,7 @@ export default function ProductDetailPage() {
       </div>
 
       <div className={styles.mainRow}>
-        <ImageGallery images={galleryImages} />
+        <ProductGallery />
 
         <div className={styles.infoPanel}>
           <div className={styles.titleBlock}>
@@ -66,7 +53,7 @@ export default function ProductDetailPage() {
           </div>
 
           <div className={styles.detailsBlock}>
-            <MaterialPicker materials={materials} />
+            <MaterialPicker />
 
             <SizePurchase>
               <div className={styles.linksRow}>
