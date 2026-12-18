@@ -63,9 +63,9 @@ export function CertificateIcon() {
       <path d="M48 62H1V1h80v54" />
       <path d="M14 15h54M14 25h54M14 35h28M14 44h20" strokeWidth="1.3" />
       <path d="M14 15h54M14 25h54" stroke="#9a9a9a" strokeWidth="1.3" />
-      <circle cx="63" cy="59" r="12" fill="#ebeaea" />
+      <circle cx="63" cy="59" r="12" fill="#f4f3f2" />
       <circle cx="63" cy="59" r="7" />
-      <path d="m55 69-6 18 7-4 4 7 3-10M71 69l6 18-7-4-4 7-3-10" fill="#ebeaea" strokeLinejoin="round" />
+      <path d="m55 69-6 18 7-4 4 7 3-10M71 69l6 18-7-4-4 7-3-10" fill="#f4f3f2" strokeLinejoin="round" />
     </svg>
   );
 }
