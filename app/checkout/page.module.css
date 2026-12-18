@@ -132,7 +132,8 @@
   border-bottom-color: #1d1d1d;
 }
 
-.input:user-invalid {
+/* red underline on empty / wrong fields, only after a pay attempt with both boxes ticked */
+.main[data-validated="true"] .input:invalid {
   border-bottom-color: #c83c2b;
 }
 
@@ -156,6 +157,32 @@
 
 .consentPay {
   margin-top: 23px;
+}
+
+.consentBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* reminder under a box that still has to be ticked */
+.consentHint {
+  margin: 8px 0 0 32px !important;
+  font-size: 14px;
+  line-height: 18px;
+  color: #c83c2b;
+  animation: hintIn 0.3s ease;
+}
+
+.consentBlock[data-missing="true"] .checkBox {
+  border-color: #c83c2b;
+}
+
+@keyframes hintIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
 }
 
 .checkBox {
@@ -358,10 +385,14 @@
   background: #000;
 }
 
-/* grey and inactive until both "I agree to data processing" boxes are ticked */
+/* grey until both "I agree to data processing" boxes are ticked (still pressable, to show the hint) */
+.payButton[data-locked="true"],
 .payButton:disabled {
   background: #c9c8c8;
   color: #f4f4f4;
+}
+
+.payButton:disabled {
   cursor: not-allowed;
 }
 
