@@ -476,7 +476,7 @@
     height: 236px !important;
   }
 
-  .bestsellerCard a > div {
+  .bestsellerCard a > div:last-child { /* the name / price box, not the photo frame */
     height: 94px !important;
   }
 

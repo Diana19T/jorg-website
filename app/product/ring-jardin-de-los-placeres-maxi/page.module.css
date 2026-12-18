@@ -581,7 +581,7 @@
     top: 23px !important;
   }
 
-  .relatedSlide a > div {
+  .relatedSlide a > div:last-child { /* the name / price box, not the photo frame */
     height: 44px !important;
   }
 
