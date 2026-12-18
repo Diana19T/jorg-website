@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type InputHTMLAttributes } from "react";
+import { useRef, useState, type FormEvent, type InputHTMLAttributes, type RefObject } from "react";
 import { cart, useCart } from "@/components/cart/cartStore";
 import { ROUTES } from "@/components/routes";
 import { ApplePayLogo, CertificateIcon, MastercardLogo, PayPalLogo, VisaLogo } from "./icons";
@@ -33,6 +33,43 @@ function Check({ label, className, ...props }: { label: string; className?: stri
   );
 }
 
+const CONSENT_HINT = "Please tick this box to complete your purchase.";
+
+/** "I agree to data processing" box; `hint` shows the reminder under it when the pay button was pressed without it. */
+function Consent({
+  name,
+  className,
+  checked,
+  onChange,
+  hint,
+  boxRef,
+}: {
+  name: string;
+  className: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  hint: boolean;
+  boxRef: RefObject<HTMLDivElement>;
+}) {
+  return (
+    <div ref={boxRef} className={`${styles.consentBlock} ${className}`} data-missing={hint}>
+      <Check
+        label="I agree to data processing"
+        name={name}
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        aria-describedby={hint ? `${name}-hint` : undefined}
+        aria-invalid={hint || undefined}
+      />
+      {hint && (
+        <p id={`${name}-hint`} className={styles.consentHint} role="alert">
+          {CONSENT_HINT}
+        </p>
+      )}
+    </div>
+  );
+}
+
 // card number "1234 5678 9012 3456", expiry "MM/YY"
 const formatCard = (v: string) =>
   v
@@ -57,6 +94,11 @@ export function CheckoutForm() {
   const [agreeShipping, setAgreeShipping] = useState(false);
   const [agreePayment, setAgreePayment] = useState(false);
   const canPay = items.length > 0 && agreeShipping && agreePayment;
+  // set when the pay button is pressed before both boxes are ticked: shows the hint under the missing ones
+  const [showHints, setShowHints] = useState(false);
+  const [validated, setValidated] = useState(false);
+  const shippingConsentRef = useRef<HTMLDivElement>(null);
+  const paymentConsentRef = useRef<HTMLDivElement>(null);
 
   const currency = items[0]?.currency ?? "$";
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
@@ -66,6 +108,15 @@ export function CheckoutForm() {
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+    if (!agreeShipping || !agreePayment) {
+      // scroll to the first box still to tick, with the hint under it
+      setShowHints(true);
+      const target = (!agreeShipping ? shippingConsentRef : paymentConsentRef).current;
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      target?.querySelector("input")?.focus({ preventScroll: true });
+      return;
+    }
+    setValidated(true);
     if (!form.reportValidity()) return;
     setPlaced(true);
     cart.clear();
@@ -87,7 +138,7 @@ export function CheckoutForm() {
   }
 
   return (
-    <form className={styles.main} onSubmit={submit}>
+    <form className={styles.main} onSubmit={submit} noValidate data-validated={validated}>
       <div className={styles.form}>
         <div className={styles.titleRow}>
           <h1 className={styles.h1}>Information</h1>
@@ -111,13 +162,13 @@ export function CheckoutForm() {
           <Field label="Address" name="address" autoComplete="street-address" required />
           <Field label="Zip / Postal code" name="zip" autoComplete="postal-code" required />
         </div>
-        <Check
-          label="I agree to data processing"
+        <Consent
           name="consentShipping"
           className={styles.consent}
           checked={agreeShipping}
-          onChange={(e) => setAgreeShipping(e.target.checked)}
-          required
+          onChange={setAgreeShipping}
+          hint={showHints && !agreeShipping}
+          boxRef={shippingConsentRef}
         />
 
         <h2 className={styles.h1Section}>Delivery</h2>
@@ -235,16 +286,23 @@ export function CheckoutForm() {
           </label>
         </div>
 
-        <Check
-          label="I agree to data processing"
+        <Consent
           name="consentPayment"
           className={styles.consentPay}
           checked={agreePayment}
-          onChange={(e) => setAgreePayment(e.target.checked)}
-          required
+          onChange={setAgreePayment}
+          hint={showHints && !agreePayment}
+          boxRef={paymentConsentRef}
         />
 
-        <button type="submit" className={styles.payButton} disabled={!canPay}>
+        {/* looks inactive until both boxes are ticked, but a press still explains what is missing */}
+        <button
+          type="submit"
+          className={styles.payButton}
+          data-locked={!canPay}
+          aria-disabled={!canPay}
+          disabled={items.length === 0}
+        >
           Pay and place order
         </button>
       </div>
