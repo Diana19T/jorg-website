@@ -315,9 +315,13 @@
   transform: scaleX(1);
 }
 
-/* Product details / Shipping / Payment: no divider lines (Product_Detail_Page design) */
-.accordionWrap > * > * {
-  border: none !important;
+/* Product details / Shipping / Payment: thin #E6E6E6 divider lines above, between and below */
+.accordionWrap > div > div {
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.accordionWrap > div > div:first-child {
+  border-top: 1px solid #e6e6e6;
 }
 
 /* ---------- Related products ("Curated For You") ---------- */
