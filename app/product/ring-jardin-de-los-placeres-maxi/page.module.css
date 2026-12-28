@@ -324,6 +324,40 @@
   border-top: 1px solid #e6e6e6;
 }
 
+/* Hover: a soft grey fill between the lines; the label and the plus ease in from the edges */
+.accordionWrap button {
+  transition: background-color 0.25s ease;
+}
+
+.accordionWrap button > * {
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .accordionWrap button:hover {
+    background-color: #f5f5f5;
+  }
+
+  .accordionWrap button:hover > :first-child {
+    transform: translateX(12px);
+  }
+
+  .accordionWrap button:hover > :last-child {
+    transform: translateX(-12px);
+  }
+}
+
+.accordionWrap button:focus-visible {
+  background-color: #f5f5f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordionWrap button,
+  .accordionWrap button > * {
+    transition: none;
+  }
+}
+
 /* ---------- Related products ("Curated For You") ---------- */
 
 .related {
